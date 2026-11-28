@@ -18,7 +18,7 @@
   <div class="<%= mostrarTitulo ? 'mt-6' : '' %>">
     <% if (!liga) { %>
       <%- include('../partials/ui/estado-vazio', {
-        mensagem: 'Sua liga começa assim que você ganhar seu primeiro pólen. Jogue uma célula e volte aqui.',
+        mensagem: 'Sua liga da semana vai aparecer aqui. Volte em instantes ou continue sua trilha.',
         acao: { href: caminhoTrilha, texto: 'Ir para a trilha' },
       }) %>
     <% } else { %>

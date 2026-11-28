@@ -94,10 +94,8 @@ function nomeDoGrupo(quantidade) {
  * Chamada na visita à Colmeia. Entrar é `INSERT IGNORE`, então duas visitas
  * simultâneas não põem o jogador em dois grupos.
  *
- * Quem ainda não ganhou pólen nesta semana **não entra**: aparecer em último
- * sem ter jogado, na frente de outras vinte e nove crianças, é a humilhação que
- * a RF-GAM-02 manda evitar. Ele entra na visita seguinte à primeira célula, e o
- * pólen conta retroativo porque a soma é do livro.
+ * O jogador pode ver a liga mesmo sem pólen na semana; nesse caso, entra no
+ * grupo com 0 pólen e acompanha o ranking normalmente.
  */
 export async function garantirParticipacao(idUsuario, agora = new Date()) {
   if (await adminsRepository.ehAdministradorOuContaDeAdministrador(idUsuario)) return null;
@@ -106,9 +104,6 @@ export async function garantirParticipacao(idUsuario, agora = new Date()) {
 
   const jaEstava = await leaguesRepository.buscarGrupoDoJogador(idUsuario, semana.domingo);
   if (jaEstava) return jaEstava;
-
-  const { de, ate } = intervaloDaSemana(semana);
-  if ((await leaguesRepository.somarPolenDaSemana(idUsuario, de, ate)) <= 0) return null;
 
   const grupos = await leaguesRepository.listarDaSemana(semana.domingo);
   const comVaga = grupoComVaga(grupos);
@@ -139,8 +134,7 @@ export async function premiosDoPodio() {
 /**
  * A liga da semana do jogador, com o pólen somado do livro e o cache regravado.
  *
- * Devolve `null` para quem ainda não entrou em grupo nenhum: aparecer em último
- * sem ter jogado é a humilhação que a RF-GAM-02 manda evitar.
+ * Devolve `null` quando o jogador não está em um grupo (ex.: administrador).
  */
 export async function ligaDoJogador(idUsuario, agora = new Date()) {
   const semana = semanaDe(agora);
@@ -168,10 +162,14 @@ export async function ligaDoJogador(idUsuario, agora = new Date()) {
     polen: meu?.polen ?? 0,
     // O apelido sai daqui já no formato que pode ser publicado: a liga é a
     // primeira tela em que uma criança lê o campo de outra (RF-GAM-03).
-    membros: ranqueados.map((membro) => ({
-      ...membro,
-      nickname: apelidoParaRanque(membro.nickname, membro.user_id),
-    })),
+    // Mostra na lista apenas quem tem pólen na semana; o jogador ainda vê
+    // sua própria posição/pólen nos indicadores acima.
+    membros: ranqueados
+      .filter((membro) => Number(membro.polen) > 0)
+      .map((membro) => ({
+        ...membro,
+        nickname: apelidoParaRanque(membro.nickname, membro.user_id),
+      })),
   };
 }
 
