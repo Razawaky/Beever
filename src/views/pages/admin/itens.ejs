@@ -11,6 +11,41 @@
   </div>
   <p class="mt-2 text-tinta-suave">O que a criança pode comprar com o mel que ganhou.</p>
 
+  <form method="GET" action="/admin/itens" class="mt-6 flex flex-wrap items-end gap-3 rounded-favo border border-linha bg-white p-4">
+    <div class="min-w-[220px] flex-1">
+      <label for="busca-item" class="mb-1 block text-sm font-medium">Pesquisar item</label>
+      <input
+        id="busca-item"
+        name="busca"
+        type="search"
+        value="<%= locals.busca || '' %>"
+        placeholder="Nome ou slug"
+        class="w-full rounded-lg border border-linha px-4 py-3 text-sm focus:border-mel focus:outline-[3px] focus:outline-ambar focus:outline-offset-2 focus:ring-2 focus:ring-tinta"
+      />
+    </div>
+
+    <div class="min-w-[220px]">
+      <label for="categoria-item" class="mb-1 block text-sm font-medium">Categoria</label>
+      <select
+        id="categoria-item"
+        name="categoria"
+        class="w-full rounded-lg border border-linha px-4 py-3 text-sm focus:border-mel focus:outline-[3px] focus:outline-ambar focus:outline-offset-2 focus:ring-2 focus:ring-tinta"
+      >
+        <option value="">Todas as categorias</option>
+        <% (locals.categorias || []).forEach((cat) => { %>
+          <option value="<%= cat.id %>" <%= String(locals.categoriaSelecionada || '') === String(cat.id) ? 'selected' : '' %>>
+            <%= cat.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%- include('../../partials/ui/botao', { texto: 'Filtrar', tipo: 'submit', tamanho: 'medio' }) %>
+      <a href="/admin/itens" class="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Limpar</a>
+    </div>
+  </form>
+
   <div class="mt-8 overflow-x-auto rounded-favo border border-linha bg-white">
     <table class="w-full text-left text-sm">
       <caption class="sr-only">Itens do catálogo</caption>
@@ -26,6 +61,11 @@
         </tr>
       </thead>
       <tbody>
+        <% if (!itens.length) { %>
+          <tr>
+            <td colspan="7" class="px-4 py-8 text-center text-tinta-suave">Nenhum item encontrado com os filtros selecionados.</td>
+          </tr>
+        <% } %>
         <% itens.forEach((item) => { %>
           <tr class="border-b border-linha last:border-0">
             <td class="px-4 py-3">

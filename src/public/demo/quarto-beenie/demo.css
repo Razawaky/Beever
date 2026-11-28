@@ -285,6 +285,129 @@ body[data-quarto-beenie-integrado='1'] .demo {
   outline-offset: 3px;
 }
 
+.jogo-som {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(27, 21, 8, 0.5);
+  border: 2px solid rgba(255, 248, 232, 0.6);
+  backdrop-filter: blur(4px);
+  color: var(--creme);
+}
+
+.jogo-som[hidden] {
+  display: none !important;
+}
+
+.jogo-som__botao {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.jogo-som__botao .icone-som {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jogo-som__botao .icone-som--ligado {
+  display: none;
+}
+
+.jogo-som__botao[aria-pressed='true'] .icone-som--mudo {
+  display: none;
+}
+
+.jogo-som__botao[aria-pressed='true'] .icone-som--ligado {
+  display: block;
+}
+
+.jogo-som__botao:hover {
+  color: var(--mel);
+}
+
+.jogo-som__botao:focus-visible {
+  outline: 3px solid var(--mel);
+  outline-offset: 2px;
+}
+
+.jogo-som__slider-wrap {
+  display: none;
+  align-items: center;
+}
+
+.jogo-som:hover .jogo-som__slider-wrap,
+.jogo-som:focus-within .jogo-som__slider-wrap {
+  display: flex;
+}
+
+.jogo-som__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.jogo-som__slider {
+  width: 96px;
+  height: 4px;
+  accent-color: var(--mel);
+  cursor: pointer;
+  background: transparent;
+}
+
+.jogo-som__slider:focus-visible {
+  outline: 2px solid var(--mel);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.jogo-som:hover,
+.jogo-som:focus-within {
+  border-color: var(--mel);
+}
+
+@media (max-width: 640px) {
+  .jogo-som {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .jogo-som__slider-wrap {
+    display: flex;
+  }
+
+  .jogo-som__slider {
+    width: 72px;
+  }
+}
+
 .video__pular {
   position: absolute;
   bottom: 14px;

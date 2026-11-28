@@ -21,9 +21,29 @@ function pagina(req, res, nome, dados) {
 }
 
 export const listar = assincrono(async (req, res) => {
-  const itens = await adminItemsService.listarItens();
-  if (querJson(req)) return res.json(itens);
-  pagina(req, res, 'itens', { titulo: 'Itens — administração do Beever', itens });
+  const busca = typeof req.query.busca === 'string' ? req.query.busca.trim() : '';
+  const categoria = typeof req.query.categoria === 'string' ? req.query.categoria.trim() : '';
+
+  const { itens, categorias } = await adminItemsService.opcoesDeCadastro();
+
+  const termo = busca.toLocaleLowerCase('pt-BR');
+  const filtrados = itens.filter((item) => {
+    const casaBusca =
+      !termo ||
+      item.name?.toLocaleLowerCase('pt-BR').includes(termo) ||
+      item.slug?.toLocaleLowerCase('pt-BR').includes(termo);
+    const casaCategoria = !categoria || String(item.category_id ?? item.id_categoria ?? '') === categoria;
+    return casaBusca && casaCategoria;
+  });
+
+  if (querJson(req)) return res.json(filtrados);
+  pagina(req, res, 'itens', {
+    titulo: 'Itens — administração do Beever',
+    itens: filtrados,
+    categorias,
+    busca,
+    categoriaSelecionada: categoria,
+  });
 });
 
 export const formulario = assincrono(async (req, res) => {

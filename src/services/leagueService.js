@@ -1,5 +1,6 @@
 import { emTransacao } from '../config/database.js';
 import { logger } from '../config/logger.js';
+import * as adminsRepository from '../repositories/adminsRepository.js';
 import * as leaguesRepository from '../repositories/leaguesRepository.js';
 import { dataDoDia, diaDaSemana, somarDias } from '../utils/diaDoJogador.js';
 import { apelidoParaRanque } from './apelidoPublico.js';
@@ -99,6 +100,8 @@ function nomeDoGrupo(quantidade) {
  * pólen conta retroativo porque a soma é do livro.
  */
 export async function garantirParticipacao(idUsuario, agora = new Date()) {
+  if (await adminsRepository.ehAdministrador(idUsuario)) return null;
+
   const semana = semanaDe(agora);
 
   const jaEstava = await leaguesRepository.buscarGrupoDoJogador(idUsuario, semana.domingo);

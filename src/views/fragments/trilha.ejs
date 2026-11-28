@@ -29,6 +29,56 @@
         <%- include('../partials/ui/botao', { texto: 'Voltar à Colmeia', href: '/painel', classe: 'mt-6' }) %>
       </section>
     <% } else { %>
+      <% if (locals.promocaoFaixa) { %>
+        <section
+          id="promocao-faixa"
+          class="mb-8 rounded-favo border border-ambar bg-white p-6 shadow-md"
+          data-proxima-faixa="<%= promocaoFaixa.proximaFaixa.code %>"
+          aria-label="Desbloqueio da próxima faixa"
+        >
+          <div id="promocao-faixa-card" class="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <%- include('../partials/ui/mascote', { pose: 'click_amazed', decorativa: true, classe: 'mx-auto h-28 w-auto shrink-0 sm:mx-0' }) %>
+            <div class="flex-1">
+              <p class="text-xs font-semibold uppercase tracking-wide text-tinta-suave">Parabéns!</p>
+              <h2 class="mt-1 font-display text-2xl text-tinta">Você concluiu a faixa <%= promocaoFaixa.faixaAtual.name %>!</h2>
+              <p class="mt-2 text-sm text-tinta-suave">
+                Você completou todos os desafios dessa etapa. Ainda há novos desafios na colmeia na faixa
+                <strong class="text-tinta"><%= promocaoFaixa.proximaFaixa.name %></strong>.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <%- include('../partials/ui/botao', {
+                  texto: 'Desbloquear próxima faixa',
+                  tipo: 'button',
+                  tamanho: 'medio',
+                  id: 'btn-desbloquear-faixa',
+                }) %>
+                <%- include('../partials/ui/botao', {
+                  texto: 'Agora não',
+                  tipo: 'button',
+                  variante: 'secundario',
+                  tamanho: 'medio',
+                  id: 'btn-adiar-faixa',
+                }) %>
+              </div>
+              <p id="promocao-faixa-erro" class="mt-3 hidden text-sm text-erro-texto" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="promocao-faixa-banner" class="hidden items-center justify-between gap-3">
+            <p class="text-sm text-tinta">
+              <span class="font-semibold">Nova faixa disponível:</span>
+              <%= promocaoFaixa.proximaFaixa.name %> já pode ser desbloqueada.
+            </p>
+            <%- include('../partials/ui/botao', {
+              texto: 'Desbloquear próxima faixa',
+              tipo: 'button',
+              tamanho: 'medio',
+              variante: 'secundario',
+              id: 'btn-desbloquear-faixa-banner',
+            }) %>
+          </div>
+        </section>
+      <% } %>
       <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start">
         <ol class="favo-trilha space-y-8">
           <% let faixaAnterior = null; %>

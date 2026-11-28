@@ -48,6 +48,9 @@ export class CenaFim extends Phaser.Scene {
 
   create() {
     this.continuando = false;
+    this.ganhosVisiveis = false;
+    const controleSom = document.getElementById('jogo-som-controle');
+    if (controleSom) controleSom.hidden = true;
     document.getElementById('quarto-resultado-recompensas')?.classList.add('hidden');
 
     const concluidas = IDS_DAS_TAREFAS.filter((id) => estado.tarefas[id]);
@@ -73,11 +76,12 @@ export class CenaFim extends Phaser.Scene {
 
     const nota = notaPorTarefas(concluidas.length, total);
     let estrelas = estrelasRecebidas() ?? estrelasDemo(concluidas.length, total);
-    this.desenharEstrelas(estrelas);
+    this.estrelas = estrelas;
 
     const pararDeObservarEstrelas = observarEstrelasDoServidor((quantidade) => {
       estrelas = quantidade;
-      this.desenharEstrelas(quantidade);
+      this.estrelas = quantidade;
+      if (this.estrelasVisiveis) this.desenharEstrelas(quantidade);
       this.anunciarResultado(estrelas, nota);
     });
     const pararDeObservarProxima = observarProximaCelula(() => {
@@ -85,7 +89,7 @@ export class CenaFim extends Phaser.Scene {
       // navega com o que estiver disponível no momento do clique.
     });
     const pararDeObservarRecompensas = observarRecompensas(() => {
-      this.atualizarRecompensas();
+      if (this.ganhosVisiveis) this.atualizarRecompensas();
       this.anunciarResultado(estrelas, nota);
     });
     this.events.once('shutdown', () => {
@@ -99,16 +103,17 @@ export class CenaFim extends Phaser.Scene {
     this.add.circle(LARGURA / 2, 224, 170, CORES.mel, 0.08);
     this.add.circle(LARGURA / 2, 224, 120, CORES.mel, 0.06);
 
-    this.add
+    const tituloTexto = this.add
       .text(LARGURA / 2, 34, titulo, {
         fontFamily: FONTES.display,
         fontSize: titulo.length > 20 ? '34px' : '38px',
         color: '#ffc200',
         align: 'center',
       })
-      .setOrigin(0.5, 0);
+      .setOrigin(0.5, 0)
+      .setAlpha(0);
 
-    this.add
+    const subtituloTexto = this.add
       .text(LARGURA / 2, 88, subtitulo, {
         fontFamily: FONTES.texto,
         fontSize: '15px',
@@ -116,34 +121,71 @@ export class CenaFim extends Phaser.Scene {
         align: 'center',
         wordWrap: { width: 520 },
       })
-      .setOrigin(0.5, 0);
+      .setOrigin(0.5, 0)
+      .setAlpha(0);
 
     const imagemDaNota = this.add
       .image(LARGURA / 2, 232, nota.chave)
       .setDisplaySize(TAMANHO_DA_NOTA.largura, TAMANHO_DA_NOTA.altura)
-      .setDepth(10);
+      .setDepth(10)
+      .setAlpha(0);
 
-    this.atualizarRecompensas();
+    this.estrelasVisiveis = false;
+    this.botaoContainer = null;
+    this.botaoZona = null;
 
-    this.criarBotao();
-
-    if (!SEM_MOVIMENTO) {
-      this.tweens.add({
-        targets: imagemDaNota,
-        y: '+=5',
-        duration: 1500,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.inOut',
+    const revelar = (alvos, atraso, aoConcluir) => {
+      const duracao = SEM_MOVIMENTO ? 0 : 280;
+      this.time.delayedCall(SEM_MOVIMENTO ? 0 : atraso, () => {
+        if (aoConcluir) aoConcluir();
+        this.tweens.add({
+          targets: alvos,
+          alpha: 1,
+          duration: duracao,
+          ease: 'Sine.out',
+        });
       });
-    }
+    };
 
-    this.input.keyboard?.addCapture([
-      Phaser.Input.Keyboard.KeyCodes.ENTER,
-      Phaser.Input.Keyboard.KeyCodes.SPACE,
-    ]);
-    this.input.keyboard?.once('keydown-ENTER', () => this.irParaProximaCelula());
-    this.input.keyboard?.once('keydown-SPACE', () => this.irParaProximaCelula());
+    // 1) Título e subtítulo
+    revelar([tituloTexto, subtituloTexto], 0);
+
+    // 2) Imagem de score
+    revelar([imagemDaNota], 450, () => {
+      if (!SEM_MOVIMENTO) {
+        this.tweens.add({
+          targets: imagemDaNota,
+          y: '+=5',
+          duration: 1500,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.inOut',
+        });
+      }
+    });
+
+    // 3) Estrelas
+    this.time.delayedCall(SEM_MOVIMENTO ? 0 : 950, () => {
+      this.estrelasVisiveis = true;
+      this.desenharEstrelas(estrelas);
+    });
+
+    // 4) Ganhos
+    this.time.delayedCall(SEM_MOVIMENTO ? 0 : 1450, () => {
+      this.ganhosVisiveis = true;
+      this.atualizarRecompensas();
+    });
+
+    // 5) Botão
+    this.time.delayedCall(SEM_MOVIMENTO ? 0 : 1950, () => {
+      this.criarBotao();
+      this.input.keyboard?.addCapture([
+        Phaser.Input.Keyboard.KeyCodes.ENTER,
+        Phaser.Input.Keyboard.KeyCodes.SPACE,
+      ]);
+      this.input.keyboard?.once('keydown-ENTER', () => this.irParaProximaCelula());
+      this.input.keyboard?.once('keydown-SPACE', () => this.irParaProximaCelula());
+    });
 
     this.cameras.main.fadeIn(SEM_MOVIMENTO ? 0 : 300, 27, 21, 8);
     this.anunciarResultado(estrelas, nota);
@@ -193,6 +235,7 @@ export class CenaFim extends Phaser.Scene {
     const polen = document.getElementById('quarto-resultado-polen');
     const mel = document.getElementById('quarto-resultado-mel');
     if (!container || !xp || !polen || !mel) return;
+    if (!this.ganhosVisiveis) return;
 
     container.classList.remove('hidden');
     if (!recompensas) {
@@ -216,12 +259,15 @@ export class CenaFim extends Phaser.Scene {
   }
 
   criarBotao() {
-    const botao = this.add.container(LARGURA / 2, 500);
+    const passou = Number(this.estrelas) >= 1;
+    const rotulo = passou ? 'Próxima célula' : 'Tente novamente';
+
+    const botao = this.add.container(LARGURA / 2, 500).setAlpha(0);
     const fundo = this.add
       .rectangle(0, 0, 280, 50, CORES.mel)
       .setStrokeStyle(3, 0x9a7400);
     const texto = this.add
-      .text(0, 0, 'Próxima célula', {
+      .text(0, 0, rotulo, {
         fontFamily: FONTES.texto,
         fontSize: '18px',
         color: '#241d0b',
@@ -236,11 +282,23 @@ export class CenaFim extends Phaser.Scene {
     zona.on('pointerover', () => fundo.setFillStyle(CORES.nectar, 1));
     zona.on('pointerout', () => fundo.setFillStyle(CORES.mel, 1));
     zona.on('pointerdown', () => this.irParaProximaCelula());
+
+    this.tweens.add({
+      targets: botao,
+      alpha: 1,
+      duration: SEM_MOVIMENTO ? 0 : 280,
+      ease: 'Sine.out',
+    });
   }
 
   irParaProximaCelula() {
     if (this.continuando) return;
     this.continuando = true;
+
+    if (Number(this.estrelas) < 1) {
+      window.location.reload();
+      return;
+    }
 
     const proxima = proximaCelulaRecebida();
     if (proxima?.id && proxima?.idFavo) {

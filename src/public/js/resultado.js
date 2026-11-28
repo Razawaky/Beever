@@ -129,8 +129,18 @@ function mostrarConquistas(conquistas = []) {
   painelDeConquistas.classList.remove('hidden');
 }
 
-/** O fim da partida empurra para o próximo jogo; sem próximo, volta ao favo. */
-function mostrarCaminho(proximaCelula) {
+/** Define a ação principal: tentar de novo se não passou, ou seguir para a próxima célula. */
+function mostrarCaminho(dados) {
+  const passou = Number(dados.estrelas) >= 1;
+
+  if (!passou) {
+    botaoContinuar.href = window.location.href;
+    botaoContinuar.textContent = 'Tente novamente';
+    linkDoFavo.classList.remove('hidden');
+    return;
+  }
+
+  const proximaCelula = dados.proximaCelula;
   if (!proximaCelula) return;
 
   botaoContinuar.href = `/trilha/${proximaCelula.idFavo}/celula/${proximaCelula.id}`;
@@ -152,7 +162,7 @@ export function mostrarResultado(dados) {
   mostrarEstrelas(dados.estrelas);
   mostrarGanhos(dados);
   mostrarConquistas(dados.conquistas);
-  mostrarCaminho(dados.proximaCelula);
+  mostrarCaminho(dados);
 
   secao.classList.remove('hidden');
   titulo.focus?.();

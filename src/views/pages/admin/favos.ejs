@@ -11,6 +11,41 @@
   </div>
   <p class="mt-2 text-tinta-suave">Os módulos da trilha, na ordem em que a criança percorre.</p>
 
+  <form method="GET" action="/admin/favos" class="mt-6 flex flex-wrap items-end gap-3 rounded-favo border border-linha bg-white p-4">
+    <div class="min-w-[220px] flex-1">
+      <label for="busca-favo" class="mb-1 block text-sm font-medium">Pesquisar favo</label>
+      <input
+        id="busca-favo"
+        name="busca"
+        type="search"
+        value="<%= locals.busca || '' %>"
+        placeholder="Título ou slug"
+        class="w-full rounded-lg border border-linha px-4 py-3 text-sm focus:border-mel focus:outline-[3px] focus:outline-ambar focus:outline-offset-2 focus:ring-2 focus:ring-tinta"
+      />
+    </div>
+
+    <div class="min-w-[220px]">
+      <label for="faixa-favo" class="mb-1 block text-sm font-medium">Faixa</label>
+      <select
+        id="faixa-favo"
+        name="faixa"
+        class="w-full rounded-lg border border-linha px-4 py-3 text-sm focus:border-mel focus:outline-[3px] focus:outline-ambar focus:outline-offset-2 focus:ring-2 focus:ring-tinta"
+      >
+        <option value="">Todas as faixas</option>
+        <% (locals.faixas || []).forEach((f) => { %>
+          <option value="<%= f.id %>" <%= String(locals.faixaSelecionada || '') === String(f.id) ? 'selected' : '' %>>
+            <%= f.name || f.code %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%- include('../../partials/ui/botao', { texto: 'Filtrar', tipo: 'submit', tamanho: 'medio' }) %>
+      <a href="/admin/favos" class="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Limpar</a>
+    </div>
+  </form>
+
   <div class="mt-8 overflow-x-auto rounded-favo border border-linha bg-white">
     <table class="w-full text-left text-sm">
       <caption class="sr-only">Favos cadastrados</caption>
@@ -25,6 +60,11 @@
         </tr>
       </thead>
       <tbody>
+        <% if (!favos.length) { %>
+          <tr>
+            <td colspan="6" class="px-4 py-8 text-center text-tinta-suave">Nenhum favo encontrado com os filtros selecionados.</td>
+          </tr>
+        <% } %>
         <% favos.forEach((favo) => { %>
           <tr class="border-b border-linha last:border-0">
             <td class="px-4 py-3"><%= favo.order_index %></td>

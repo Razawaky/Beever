@@ -158,7 +158,7 @@ const regrasDeItem = [
   body('descricaoInfantil').trim().notEmpty().withMessage('Explique o item para a criança').isLength({ max: 500 }),
   body('idCategoria').isInt({ min: 1 }).withMessage('Escolha a categoria'),
   body('preco').isInt({ min: 0 }).withMessage('O preço não pode ser negativo'),
-  body('taxaDeValorizacao').isFloat({ min: -1, max: 1 }).withMessage('A taxa vai de -1 a 1'),
+  body('taxaDeValorizacao').isFloat({ min: -100, max: 100 }).withMessage('A taxa vai de -100 a 100'),
   body('pisoPercentual').isInt({ min: 0, max: 100 }).withMessage('O valor mínimo vai de 0 a 100'),
   body('tetoPercentual').isInt({ min: 0, max: 1000 }).withMessage('O valor máximo vai de 0 a 1000'),
   body('custoFixo').isInt({ min: 0 }).withMessage('O custo por ciclo não pode ser negativo'),

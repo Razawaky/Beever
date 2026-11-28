@@ -372,6 +372,7 @@ export const painelLiga = assincrono(async (req, res) => {
 export const painelTrilha = assincrono(async (req, res) => {
   const colmeia = await homeService.obterColmeia(req.session.usuarioId);
   const favoAtual = colmeia.trilha.find((favo) => favo.aberto && !favo.concluido) ?? null;
+  const promocaoFaixa = await contentService.obterPromocaoDeFaixa(req.session.usuarioId, colmeia.trilha);
 
   renderizarPagina(res, 'painel', {
     titulo: 'Minha trilha — Beever',
@@ -380,9 +381,11 @@ export const painelTrilha = assincrono(async (req, res) => {
     trilha: colmeia.trilha,
     favoAtual,
     proximaCelula: colmeia.proximaCelula,
+    promocaoFaixa,
     secao: 'trilha',
     mostrarAtalhoAdmin: Boolean(req.session.ehAdmin),
-    scripts: ['/js/painel.js'],
+    dadosBody: { 'csrf-token': res.locals.csrfToken },
+    scripts: ['/js/painel.js', '/js/trilha.js'],
   });
 });
 
@@ -606,7 +609,10 @@ export const trilha = assincrono(async (req, res) => {
   const favoAtual = trilha.find((favo) => favo.aberto && !favo.concluido) ?? null;
   // A trilha já está lida: passar adiante evita cobrar do banco as mesmas
   // consultas de novo (RNF-04).
-  const proximaCelula = await contentService.proximaCelulaPendente(req.session.usuarioId, trilha);
+  const [proximaCelula, promocaoFaixa] = await Promise.all([
+    contentService.proximaCelulaPendente(req.session.usuarioId, trilha),
+    contentService.obterPromocaoDeFaixa(req.session.usuarioId, trilha),
+  ]);
 
   renderizarPagina(res, 'trilha', {
     titulo: 'Minha trilha — Beever',
@@ -614,7 +620,16 @@ export const trilha = assincrono(async (req, res) => {
     trilha,
     favoAtual,
     proximaCelula,
+    promocaoFaixa,
+    dadosBody: { 'csrf-token': res.locals.csrfToken },
+    scripts: ['/js/trilha.js'],
   });
+});
+
+/** Desbloqueia a próxima faixa da trilha, sem alterar a data de nascimento. */
+export const desbloquearFaixaTrilha = assincrono(async (req, res) => {
+  const promocao = await contentService.desbloquearProximaFaixa(req.session.usuarioId);
+  res.json({ ok: true, promocao });
 });
 
 /** As células de um favo (RF-CON-02). Favo travado nem lista: quem barra é o service. */

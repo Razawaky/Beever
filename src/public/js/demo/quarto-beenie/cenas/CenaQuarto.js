@@ -556,6 +556,13 @@ export class CenaQuarto extends Phaser.Scene {
     const resultado = estado.guardarEm(hotspot.aceita);
 
     if (!resultado.ok) {
+      if (resultado.motivo === 'nada-na-mao') {
+        const fala = 'Vamos pegar algo pra colocar aqui!';
+        this.falar(fala, EXPRESSOES.feliz, TEMPO_DAS_FALAS.erro);
+        anunciar(fala);
+        return;
+      }
+
       let mensagem = hotspot.mensagemVazio;
       if (resultado.motivo === 'item-errado') {
         mensagem = `Esse lugar não recebe ${rotuloDoItem(resultado.item)}. Olhe o brilho do lugar certo.`;
@@ -590,7 +597,7 @@ export class CenaQuarto extends Phaser.Scene {
 
     const faltam = requisitos.filter((item) => !estado.itens[item]).map(rotuloDoItem);
     const mensagem = `${rotuloDoItem(resultado.item)} no lugar. Ainda falta ${faltam.join(' e ')}.`;
-    this.falar(FALA_PARCIAL, EXPRESSOES.default, TEMPO_DAS_FALAS.parcial);
+    this.falar(FALA_PARCIAL, EXPRESSOES.feliz, TEMPO_DAS_FALAS.parcial);
     anunciar(mensagem);
     definirInstrucoes(`Na mão: livre. Pegue ${faltam.join(' e ')}.`);
   }
@@ -758,6 +765,15 @@ export class CenaQuarto extends Phaser.Scene {
     this.mostrarExpressao(concluidas === total ? 'estrelas' : 'default');
     anunciar(`${mensagem} ${estado.moedas} de mel de demonstração.`);
     definirInstrucoes('Abrindo o resultado do protótipo…');
+
+    if (this.musica && !SEM_MOVIMENTO) {
+      this.tweens.add({
+        targets: this.musica,
+        volume: 0,
+        duration: 1200,
+        ease: 'Sine.out',
+      });
+    }
 
     this.time.delayedCall(SEM_MOVIMENTO ? 500 : 1400, () => this.scene.start('fim'));
   }

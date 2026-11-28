@@ -209,6 +209,7 @@ router.get('/conquistas', requireOnboarding, paginaController.conquistas);
 router.get('/liga', requireOnboarding, paginaController.liga);
 router.get('/perfil', somentePagina, requireOnboarding, paginaController.perfil);
 router.get('/trilha', requireOnboarding, paginaController.trilha);
+router.post('/trilha/desbloquear-faixa', requireOnboarding, paginaController.desbloquearFaixaTrilha);
 router.get(
   '/trilha/:id',
   requireOnboarding,

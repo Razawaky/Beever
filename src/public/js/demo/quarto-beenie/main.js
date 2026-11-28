@@ -26,9 +26,14 @@ const botaoPular = document.getElementById('video-pular');
 const palco = document.getElementById('jogo');
 const botaoRever = document.getElementById('rever-intro');
 const hud = document.querySelector('.demo__hud');
+const controleSomJogo = document.getElementById('jogo-som-controle');
+const botaoSomJogo = document.getElementById('jogo-som-botao');
+const sliderVolumeJogo = document.getElementById('jogo-som-volume');
 
 let jogo = null;
 let iniciando = false;
+let volumeDoJogo = SEM_SOM ? 0 : 1;
+let volumeAntesDeMutar = 1;
 
 // A página de jogo real usa estes avisos para salvar rascunho e, na saída,
 // fechar a partida. Fora do modo integrado `publicarProgresso` não faz nada.
@@ -66,6 +71,8 @@ async function iniciarJogo() {
   palco.hidden = false;
   if (hud) hud.hidden = false;
   if (botaoRever) botaoRever.hidden = false;
+  if (controleSomJogo) controleSomJogo.hidden = false;
+  atualizarControleSomJogo();
 
   if (document.fonts?.ready) {
     try {
@@ -109,6 +116,8 @@ async function iniciarJogo() {
     scene: [CenaBoot, CenaQuarto, CenaFim],
   });
 
+  aplicarVolumeDoJogo();
+
   if (new URLSearchParams(window.location.search).has('teste')) {
     globalThis.__beeverDemoQuarto = { jogo, estado };
   }
@@ -131,6 +140,41 @@ function alternarSom() {
   if (!video.muted && video.volume === 0) video.volume = 1;
   atualizarBotaoSom();
   anunciar(video.muted ? 'Som desligado.' : 'Som ligado.');
+}
+
+function aplicarVolumeDoJogo() {
+  if (jogo?.sound) jogo.sound.volume = volumeDoJogo;
+}
+
+function atualizarControleSomJogo() {
+  if (!botaoSomJogo || !sliderVolumeJogo) return;
+  const ativo = volumeDoJogo > 0;
+  const rotulo = ativo ? 'Mutar som' : 'Ativar som';
+  botaoSomJogo.setAttribute('aria-pressed', String(ativo));
+  botaoSomJogo.setAttribute('aria-label', rotulo);
+  botaoSomJogo.title = rotulo;
+  sliderVolumeJogo.value = String(Math.round(volumeDoJogo * 100));
+  aplicarVolumeDoJogo();
+}
+
+function definirVolumeDoJogo(valor, { anunciar: deveAnunciar = true } = {}) {
+  const numero = Math.min(100, Math.max(0, Number(valor)));
+  volumeDoJogo = numero / 100;
+  if (volumeDoJogo > 0) volumeAntesDeMutar = volumeDoJogo;
+  atualizarControleSomJogo();
+  if (deveAnunciar) {
+    anunciar(volumeDoJogo === 0 ? 'Som desligado.' : `Volume ${Math.round(volumeDoJogo * 100)}%.`);
+  }
+}
+
+function alternarSomDoJogo() {
+  if (volumeDoJogo > 0) {
+    volumeAntesDeMutar = volumeDoJogo;
+    definirVolumeDoJogo(0);
+    return;
+  }
+  const restaurar = volumeAntesDeMutar > 0 ? volumeAntesDeMutar : 1;
+  definirVolumeDoJogo(Math.round(restaurar * 100));
 }
 
 function liberarVideo() {
@@ -186,6 +230,14 @@ botaoTocar?.addEventListener('click', () => {
 });
 
 botaoSom?.addEventListener('click', alternarSom);
+
+botaoSomJogo?.addEventListener('click', alternarSomDoJogo);
+sliderVolumeJogo?.addEventListener('input', (evento) => {
+  definirVolumeDoJogo(evento.target.value, { anunciar: false });
+});
+sliderVolumeJogo?.addEventListener('change', (evento) => {
+  definirVolumeDoJogo(evento.target.value);
+});
 
 botaoPular?.addEventListener('click', () => {
   iniciarJogo();

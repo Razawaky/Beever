@@ -35,18 +35,31 @@ export const ESTADOS = {
 };
 
 /**
- * As faixas que o jogador enxerga: a dele e as anteriores (RN-029). Sem faixa
- * definida ele não vê nada — e é assim que deve ser, porque conteúdo é
- * segmentado por idade, não aberto por omissão.
+ * Faixa efetiva para acesso à trilha: o maior entre a faixa natural e o acesso
+ * liberado manualmente pelo jogador (sem alterar data de nascimento).
+ */
+export function faixaEfetivaDeAcesso(faixas, codigoNatural, codigoAcessoTrilha = null) {
+  const natural = faixas.find((faixa) => faixa.code === codigoNatural);
+  if (!natural) return null;
+  const acesso = faixas.find((faixa) => faixa.code === codigoAcessoTrilha);
+  if (!acesso) return natural;
+  return Number(acesso.min_age) > Number(natural.min_age) ? acesso : natural;
+}
+
+/**
+ * As faixas que o jogador enxerga: a dele e as anteriores (RN-029), considerando
+ * eventual desbloqueio manual de faixa seguinte. Sem faixa definida ele não vê
+ * nada — e é assim que deve ser, porque conteúdo é segmentado por idade, não
+ * aberto por omissão.
  *
  * Pura, para poder ser testada sem banco.
  */
-export function faixasVisiveis(faixas, codigoDoJogador) {
-  const dele = faixas.find((faixa) => faixa.code === codigoDoJogador);
-  if (!dele) return [];
+export function faixasVisiveis(faixas, codigoDoJogador, codigoAcessoTrilha = null) {
+  const efetiva = faixaEfetivaDeAcesso(faixas, codigoDoJogador, codigoAcessoTrilha);
+  if (!efetiva) return [];
 
   return faixas
-    .filter((faixa) => Number(faixa.min_age) <= Number(dele.min_age))
+    .filter((faixa) => Number(faixa.min_age) <= Number(efetiva.min_age))
     .map((faixa) => faixa.code);
 }
 
@@ -119,7 +132,7 @@ export async function faixasDoJogador(idUsuario) {
     profilesRepository.listarFaixasEtarias(),
   ]);
 
-  return faixasVisiveis(faixas, perfil?.faixa_etaria);
+  return faixasVisiveis(faixas, perfil?.faixa_etaria, perfil?.faixa_acesso_trilha);
 }
 
 /** Junta o que as regras de favo precisam saber sobre o jogador. */
@@ -133,7 +146,7 @@ async function contextoDoJogador(idUsuario) {
   ]);
 
   return {
-    codigosVisiveis: faixasVisiveis(faixas, perfil?.faixa_etaria),
+    codigosVisiveis: faixasVisiveis(faixas, perfil?.faixa_etaria, perfil?.faixa_acesso_trilha),
     progressoPorFavo: new Map(progressos.map((linha) => [Number(linha.hive_id), linha])),
     // O favo com requisito de patrimônio (RN-028) mede o patrimônio da RN-039,
     // que inclui carteira e cofre, e não só o valor dos bens.
@@ -247,6 +260,67 @@ async function celulasDoFavo(idUsuario, favo) {
     temConteudo: corpoPorCelula.has(Number(celula.id)),
     temJogo: podeJogar(celula.game_type_slug, corpoPorCelula.get(Number(celula.id))),
   }));
+}
+
+/**
+ * Verifica se o jogador concluiu toda a faixa de acesso atual e pode desbloquear
+ * a próxima faixa da trilha sem alterar a data de nascimento.
+ *
+ * Retorna `null` quando não há promoção a oferecer.
+ */
+export async function obterPromocaoDeFaixa(idUsuario, trilha = null) {
+  const [perfil, faixas] = await Promise.all([
+    profilesRepository.buscarDetalhadoPorUsuario(idUsuario),
+    profilesRepository.listarFaixasEtarias(),
+  ]);
+
+  const natural = faixas.find((faixa) => faixa.code === perfil?.faixa_etaria);
+  if (!natural) return null;
+
+  const acessoAtual = faixaEfetivaDeAcesso(faixas, perfil?.faixa_etaria, perfil?.faixa_acesso_trilha);
+  if (!acessoAtual) return null;
+
+  const ordenadas = [...faixas].sort((a, b) => Number(a.min_age) - Number(b.min_age));
+  const idxAcesso = ordenadas.findIndex((faixa) => faixa.code === acessoAtual.code);
+  const proxima = idxAcesso >= 0 ? ordenadas[idxAcesso + 1] : null;
+  if (!proxima) return null;
+
+  const favosDaProxima = await hivesRepository.listarPorFaixas([proxima.code]);
+  if (favosDaProxima.length === 0) return null;
+
+  const favos = trilha ?? (await listarTrilha(idUsuario));
+  const favosDaFaixaAtual = favos.filter((favo) => favo.age_band_code === acessoAtual.code);
+  if (favosDaFaixaAtual.length === 0) return null;
+
+  const concluiuFaixaAtual = favosDaFaixaAtual.every(
+    (favo) => favo.concluido || Number(favo.percentual) >= 100,
+  );
+  if (!concluiuFaixaAtual) return null;
+
+  return {
+    faixaAtual: { code: acessoAtual.code, name: acessoAtual.name },
+    proximaFaixa: { code: proxima.code, name: proxima.name },
+  };
+}
+
+/**
+ * Libera a próxima faixa da trilha para o perfil, sem alterar data de nascimento.
+ * Só permite se a faixa natural estiver concluída e a próxima existir.
+ */
+export async function desbloquearProximaFaixa(idUsuario) {
+  const promocao = await obterPromocaoDeFaixa(idUsuario);
+  if (!promocao) {
+    throw erroAcessoNegado('Não há próxima faixa disponível para desbloqueio agora.');
+  }
+
+  const perfil = await profilesRepository.buscarPorUsuario(idUsuario);
+  if (!perfil) throw erroNaoEncontrado('Perfil não encontrado');
+
+  await profilesRepository.atualizar(perfil.id, {
+    faixaAcessoTrilha: promocao.proximaFaixa.code,
+  });
+
+  return promocao;
 }
 
 /**

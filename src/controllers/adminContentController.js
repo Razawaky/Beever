@@ -25,9 +25,33 @@ function pagina(req, res, nome, dados) {
 }
 
 export const listarFavos = assincrono(async (req, res) => {
-  const favos = await adminContentService.listarFavos();
-  if (querJson(req)) return res.json(favos);
-  pagina(req, res, 'favos', { titulo: 'Favos — administração do Beever', favos });
+  const busca = typeof req.query.busca === 'string' ? req.query.busca.trim() : '';
+  const faixa = typeof req.query.faixa === 'string' ? req.query.faixa.trim() : '';
+
+  const [{ favos, faixas }] = await Promise.all([
+    Promise.all([adminContentService.listarFavos(), adminContentService.opcoesDeCadastro()]).then(
+      ([lista, opcoes]) => ({ favos: lista, faixas: opcoes.faixas }),
+    ),
+  ]);
+
+  const termo = busca.toLocaleLowerCase('pt-BR');
+  const filtrados = favos.filter((favo) => {
+    const casaBusca =
+      !termo ||
+      favo.title?.toLocaleLowerCase('pt-BR').includes(termo) ||
+      favo.slug?.toLocaleLowerCase('pt-BR').includes(termo);
+    const casaFaixa = !faixa || String(favo.age_band_id ?? '') === faixa;
+    return casaBusca && casaFaixa;
+  });
+
+  if (querJson(req)) return res.json(filtrados);
+  pagina(req, res, 'favos', {
+    titulo: 'Favos — administração do Beever',
+    favos: filtrados,
+    faixas,
+    busca,
+    faixaSelecionada: faixa,
+  });
 });
 
 export const formularioDeFavo = assincrono(async (req, res) => {

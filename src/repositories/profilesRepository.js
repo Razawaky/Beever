@@ -12,7 +12,7 @@ import { consultar, consultarEm } from '../config/database.js';
  */
 
 const CAMPOS =
-  'id, user_id, age_band_id, avatar_id, avatar_background, initial_goal_id, onboarding_step, timezone, session_minutes, is_sound_enabled, has_reduced_motion, created_at';
+  'id, user_id, age_band_id, trail_access_age_band_id, avatar_id, avatar_background, initial_goal_id, onboarding_step, timezone, session_minutes, is_sound_enabled, has_reduced_motion, created_at';
 
 export async function buscarPorUsuario(idUsuario) {
   const linhas = await consultar(`SELECT ${CAMPOS} FROM profiles WHERE user_id = ?`, [idUsuario]);
@@ -69,6 +69,7 @@ export async function atualizar(
   id,
   {
     faixaEtaria = null,
+    faixaAcessoTrilha = null,
     avatar = null,
     avatarBackground,
     equippedCosmeticItemId,
@@ -90,6 +91,7 @@ export async function atualizar(
     conexao,
     `UPDATE profiles
         SET age_band_id                          = CASE WHEN ? IS NULL THEN age_band_id     ELSE (SELECT id FROM age_bands     WHERE code = ?) END,
+            trail_access_age_band_id             = CASE WHEN ? IS NULL THEN trail_access_age_band_id ELSE (SELECT id FROM age_bands WHERE code = ?) END,
             avatar_id                            = CASE WHEN ? IS NULL THEN avatar_id       ELSE (SELECT id FROM avatars       WHERE slug = ?) END,
             avatar_background                    = CASE WHEN ? THEN ? ELSE avatar_background END,
             equipped_cosmetic_item_id            = CASE WHEN ? THEN ? ELSE equipped_cosmetic_item_id END,
@@ -104,6 +106,8 @@ export async function atualizar(
     [
       faixaEtaria,
       faixaEtaria,
+      faixaAcessoTrilha,
+      faixaAcessoTrilha,
       avatar,
       avatar,
       mudarAvatarBackground ? 1 : 0,
@@ -164,10 +168,12 @@ export async function listarDetalhadoPorUsuario(idUsuario) {
             p.equipped_profile_cosmetic_item_id AS avatar_cosmetico_perfil_item_id,
             COALESCE(ecp.avatar_image_path, ecp.image_path) AS avatar_cosmetico_perfil_imagem, ecp.name AS avatar_cosmetico_perfil_nome,
             f.code AS faixa_etaria, f.name AS faixa_etaria_nome,
+            ta.code AS faixa_acesso_trilha, ta.name AS faixa_acesso_trilha_nome,
             a.slug AS avatar, a.image_path AS avatar_imagem,
             o.slug AS objetivo_inicial, o.label AS objetivo_inicial_rotulo
        FROM profiles p
        LEFT JOIN age_bands f     ON f.id = p.age_band_id
+       LEFT JOIN age_bands ta    ON ta.id = p.trail_access_age_band_id
        LEFT JOIN avatars a       ON a.id = p.avatar_id
        LEFT JOIN items ec        ON ec.id = p.equipped_cosmetic_item_id
        LEFT JOIN items ecb       ON ecb.id = p.equipped_background_cosmetic_item_id
@@ -201,12 +207,14 @@ export async function listarDetalhadoDaConta(idConta) {
             u.nickname AS apelido, u.email, u.owner_user_id, u.onboarding_completed_at,
             ul.level AS nivel,
             f.code AS faixa_etaria, f.name AS faixa_etaria_nome,
+            ta.code AS faixa_acesso_trilha, ta.name AS faixa_acesso_trilha_nome,
             a.slug AS avatar, a.image_path AS avatar_imagem,
             o.slug AS objetivo_inicial, o.label AS objetivo_inicial_rotulo
        FROM profiles p
        JOIN users u             ON u.id = p.user_id
        LEFT JOIN user_levels ul ON ul.user_id = p.user_id
        LEFT JOIN age_bands f     ON f.id = p.age_band_id
+       LEFT JOIN age_bands ta    ON ta.id = p.trail_access_age_band_id
        LEFT JOIN avatars a       ON a.id = p.avatar_id
        LEFT JOIN items ec        ON ec.id = p.equipped_cosmetic_item_id
        LEFT JOIN items ecb       ON ecb.id = p.equipped_background_cosmetic_item_id
