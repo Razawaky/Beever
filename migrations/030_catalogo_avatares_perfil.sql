@@ -6,8 +6,7 @@
 --
 -- REVERSÃO: UPDATE avatars SET is_active = 1 WHERE slug IN (
 --   'beenie-classico','beenie-explorador','beenie-dourado','babybee',
---   'beenie-sentada','beenie-ensinando','beenie-show','beenie-coolpose',
---   'beenie-musica','beenie-tempo'
+--   'beenie-coolpose','beenie-musica','beenie-tempo'
 -- );
 -- UPDATE avatars SET is_active = 0 WHERE slug IN (
 --   'beenie-normal','beenie-beta','beenie-branco','beenie-preto','beenie-mae'

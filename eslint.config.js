@@ -46,9 +46,4 @@ export default [
     files: ['src/public/js/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
-  {
-    files: ['test/**/*.js'],
-    languageOptions: { globals: { ...globals.node } },
-    rules: { 'no-console': 'off' },
-  },
 ];

@@ -32,18 +32,6 @@ export const MASCOTES = {
     largura: 1000,
     altura: 1017,
   },
-  ensinando: {
-    arquivo: '/img/beenie_ensinando.webp',
-    alt: 'Beenie ensinando',
-    largura: 474,
-    altura: 571,
-  },
-  mostrando: {
-    arquivo: '/img/beenie_show.webp',
-    alt: 'Beenie mostrando',
-    largura: 501,
-    altura: 541,
-  },
   um_real: {
     arquivo: '/img/onboarding/beenie_1real.webp',
     alt: 'Beenie segurando uma moeda de 1 real',

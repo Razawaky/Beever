@@ -91,6 +91,7 @@ router.get('/health', healthController.mostrar);
  * mesmo caminho serve navegador e API sem que um esconda o outro.
  */
 router.get('/privacidade', paginaController.privacidade);
+router.get('/galeria', paginaController.galeria);
 router.get('/login', paginaController.login);
 router.get('/cadastro', paginaController.cadastro);
 router.get('/cadastro/google', paginaController.completarCadastroGoogle);
