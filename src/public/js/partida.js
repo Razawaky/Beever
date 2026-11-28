@@ -50,7 +50,7 @@ export function mostrarProgresso(texto, feitas, total) {
   const porcento = Math.round((feitas / total) * 100);
   const passo = Math.round(porcento / 5) * 5;
 
-  // O quarto do Beenie não mostra o passo nem a barra da casca: a demo tem o
+  // O quarto do Beenie não mostra o passo nem a barra da casca: a game tem o
   // próprio progresso. Os elementos podem não existir nessa atividade.
   if (painelDePasso) painelDePasso.textContent = texto;
   if (barra) barra.className = `h-full rounded-pilula bg-mel barra-${passo}`;

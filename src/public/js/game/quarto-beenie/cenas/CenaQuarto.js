@@ -6,7 +6,7 @@
 // O hexágono do item na mão fica fora das paredes para atravessar as quatro
 // rotações sem precisar ser redesenhado.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 import { ICONES_DOS_ITENS, PAREDES, ROTULOS_DOS_ITENS } from '../dadosDoQuarto.js';
 import {
   ALTURA,
@@ -520,7 +520,7 @@ export class CenaQuarto extends Phaser.Scene {
     if (!estado.completo) {
       this.falar(FALA_TAREFA_CONCLUIDA, EXPRESSOES.estrelas, TEMPO_DAS_FALAS.tarefaConcluida);
       anunciar(
-        `${hotspot.rotulo}: ${hotspot.mensagem} Você tem ${estado.moedas} de mel de demonstração.`,
+        `${hotspot.rotulo}: ${hotspot.mensagem} Você tem ${estado.moedas} de mel de game.`,
       );
       definirInstrucoes(INSTRUCOES_PADRAO);
     }
@@ -589,7 +589,7 @@ export class CenaQuarto extends Phaser.Scene {
 
       this.falar(FALA_TAREFA_CONCLUIDA, EXPRESSOES.estrelas, TEMPO_DAS_FALAS.tarefaConcluida);
       anunciar(
-        `${hotspot.rotulo}: ${hotspot.mensagem} Você tem ${estado.moedas} de mel de demonstração.`,
+        `${hotspot.rotulo}: ${hotspot.mensagem} Você tem ${estado.moedas} de mel de game.`,
       );
       definirInstrucoes(INSTRUCOES_PADRAO);
       return;
@@ -763,7 +763,7 @@ export class CenaQuarto extends Phaser.Scene {
     mensagem += `${naMao} Vamos ver o resultado.`;
 
     this.mostrarExpressao(concluidas === total ? 'estrelas' : 'default');
-    anunciar(`${mensagem} ${estado.moedas} de mel de demonstração.`);
+    anunciar(`${mensagem} ${estado.moedas} de mel de game.`);
     definirInstrucoes('Abrindo o resultado do protótipo…');
 
     if (this.musica && !SEM_MOVIMENTO) {

@@ -219,7 +219,7 @@ async function exigirFavoVisivel(idUsuario, idFavo) {
  *
  * Não basta o tipo de jogo ter validador: o conteúdo daquela célula precisa
  * passar pelo `conferirForma`. Sem esta segunda pergunta, célula com conteúdo de
- * demonstração mostrava o botão e o clique morria em 422 — o botão prometia o
+ * game mostrava o botão e o clique morria em 422 — o botão prometia o
  * que o servidor recusaria.
  */
 function podeJogar(slugDoTipoDeJogo, corpo) {

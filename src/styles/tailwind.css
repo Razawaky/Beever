@@ -23,7 +23,7 @@
 @import './acessibilidade.css';
 
 /* Os três cursores do site (normal, apontar e clicar) ficam em um arquivo
-   público à parte para também serem linkados pelas demos isoladas. */
+   público à parte para também serem linkados pelos games isolados. */
 @import '../public/css/cursor.css';
 
 /* Tailwind v4 é configurado por CSS. Declaramos aqui onde procurar classes,

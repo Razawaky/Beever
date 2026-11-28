@@ -1,7 +1,7 @@
 // Ponte opcional entre o protótipo isolado e a atividade do jogo real.
 //
-// Sozinho, o quarto continua apenas uma demo: sem partida, sem servidor e sem
-// aviso para ninguém. Quando a página da demo é copiada para a atividade, o
+// Sozinho, o quarto continua apenas uma game: sem partida, sem servidor e sem
+// aviso para ninguém. Quando a página da game é copiada para a atividade, o
 // `<body>` traz `data-quarto-beenie-integrado="1"` e os avisos seguem pela ponte
 // local instalada por `quartoBeenie.js`. O modo antigo com `?integrado=1` em um
 // iframe continua funcionando por `postMessage`. XP, pólen e mel continuam

@@ -1,10 +1,10 @@
-// Entrada da demo: primeiro o vídeo, depois o Phaser.
+// Entrada da game: primeiro o vídeo, depois o Phaser.
 //
 // O vídeo é HTML de propósito: poster e controles são mais previsíveis fora
 // do canvas. Ele começa pausado; o play central inicia a reprodução, o botão
 // no canto superior direito alterna o som e “Pular vídeo” abre o quarto.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 import { CenaBoot } from './cenas/CenaBoot.js';
 import { CenaFim } from './cenas/CenaFim.js';
 import { CenaQuarto } from './cenas/CenaQuarto.js';
@@ -13,10 +13,10 @@ import { estado } from './estadoDoJogo.js';
 import { INTEGRADO_POR_QUERY, SEM_SOM, publicarProgresso } from './integracao.js';
 import { SEM_MOVIMENTO, anunciar, definirInstrucoes } from './interface.js';
 
-// A página copiada para a atividade mostra a demo inteira: só o rodapé foi
+// A página copiada para a atividade mostra a game inteira: só o rodapé foi
 // retirado. A classe que esconde os outros blocos continua valendo apenas para
 // o modo antigo, em iframe.
-if (INTEGRADO_POR_QUERY) document.documentElement.classList.add('demo-integrado');
+if (INTEGRADO_POR_QUERY) document.documentElement.classList.add('game-integrado');
 
 const camadaDoVideo = document.getElementById('video-camada');
 const video = document.getElementById('video-intro');
@@ -25,7 +25,7 @@ const botaoSom = document.getElementById('video-som');
 const botaoPular = document.getElementById('video-pular');
 const palco = document.getElementById('jogo');
 const botaoRever = document.getElementById('rever-intro');
-const hud = document.querySelector('.demo__hud');
+const hud = document.querySelector('.game__hud');
 const controleSomJogo = document.getElementById('jogo-som-controle');
 const botaoSomJogo = document.getElementById('jogo-som-botao');
 const sliderVolumeJogo = document.getElementById('jogo-som-volume');

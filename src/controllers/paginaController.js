@@ -694,12 +694,12 @@ export const celula = assincrono(async (req, res) => {
     areaDoJogo: tela.areaDoJogo,
     scripts:
       tela.areaDoJogo === 'quarto-beenie'
-        ? [tela.script, '/js/demo/quarto-beenie/main.js']
+        ? [tela.script, '/js/game/quarto-beenie/main.js']
         : [tela.script],
-    // A página da demo entra com o bundle dela; as outras usam só o do app.
+    // A página do game entra com o bundle dela; as outras usam só o do app.
     estilosExtras:
       tela.areaDoJogo === 'quarto-beenie'
-        ? ['/demo/quarto-beenie/demo.css', '/css/cursor.css']
+        ? ['/game/quarto-beenie/game.css', '/css/cursor.css']
         : [],
     // Os nomes vão em kebab-case porque o navegador lê `data-celula-id` como
     // `dataset.celulaId`; escrito junto, `data-celulaId` vira `celulaid` e o

@@ -77,6 +77,7 @@ export async function listarMembrosComPolen(idLiga, de, ate) {
        FROM league_members m
        JOIN users u ON u.id = m.user_id
        LEFT JOIN admins ad ON ad.user_id = m.user_id
+       LEFT JOIN admins ad_dono ON ad_dono.user_id = u.owner_user_id
        LEFT JOIN profiles p ON p.user_id = m.user_id
        LEFT JOIN avatars a ON a.id = p.avatar_id
        LEFT JOIN items ec ON ec.id = p.equipped_cosmetic_item_id
@@ -84,7 +85,7 @@ export async function listarMembrosComPolen(idLiga, de, ate) {
        LEFT JOIN items ecp ON ecp.id = p.equipped_profile_cosmetic_item_id
        LEFT JOIN point_ledger pl
               ON pl.user_id = m.user_id AND pl.created_at BETWEEN ? AND ?
-      WHERE m.league_id = ? AND ad.id IS NULL
+      WHERE m.league_id = ? AND ad.id IS NULL AND ad_dono.id IS NULL
       GROUP BY m.user_id, u.nickname, p.avatar_id, p.avatar_background, a.image_path,
                p.equipped_cosmetic_item_id, ec.image_path, ec.avatar_image_path, ec.cosmetic_kind, ec.cosmetic_layer,
                p.equipped_background_cosmetic_item_id, ecb.image_path, ecb.avatar_image_path,

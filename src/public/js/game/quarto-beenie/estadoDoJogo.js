@@ -1,10 +1,10 @@
-// Estado único da demo do quarto.
+// Estado único da game do quarto.
 //
 // O quarto inteiro compartilha este objeto: parede atual, atividades
 // concluídas, itens que já foram guardados, o item na mão e o mel fictício.
 // A regra mais importante é a de capacidade: só cabe um item na mão.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 
 export const IDS_DAS_TAREFAS = Object.freeze([
   'bau',

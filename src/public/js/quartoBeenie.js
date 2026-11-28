@@ -1,12 +1,12 @@
 // Quarto do Beenie como atividade real.
 //
 // A casca já abriu a partida por `partida.js`: aqui só recebemos os avisos da
-// página da demo que foi copiada para dentro da atividade, guardamos o rascunho
+// página da game que foi copiada para dentro da atividade, guardamos o rascunho
 // a cada tarefa e mandamos fechar a partida quando a pessoa sai pela porta. XP,
 // estrelas e mel continuam sendo decididos pelo servidor, com o gabarito do
 // `contents.body`.
 import { abrirPartida, concluirPartida, mostrarErro, mostrarProgresso, salvarProgresso } from './partida.js';
-import { definirEstrelasDoServidor, definirProximaCelula, definirRecompensas } from './demo/quarto-beenie/integracao.js';
+import { definirEstrelasDoServidor, definirProximaCelula, definirRecompensas } from './game/quarto-beenie/integracao.js';
 
 let token = null;
 let total = 6;

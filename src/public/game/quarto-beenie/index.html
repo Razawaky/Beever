@@ -7,15 +7,15 @@
     <meta name="theme-color" content="#1b1508" />
     <title>O Quarto do Beenie — Protótipo | Beever</title>
     <link rel="icon" href="/img/logos/beever-icon.png" />
-    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./game.css" />
     <link rel="stylesheet" href="/css/cursor.css" />
   </head>
   <body>
-    <main class="demo">
-      <header class="demo__cabecalho">
-        <p class="demo__selo">Protótipo isolado · arquitetura Phaser</p>
-        <h1 class="demo__titulo">O Quarto do Beenie</h1>
-        <p class="demo__resumo">
+    <main class="game">
+      <header class="game__cabecalho">
+        <p class="game__selo">Protótipo isolado · arquitetura Phaser</p>
+        <h1 class="game__titulo">O Quarto do Beenie</h1>
+        <p class="game__resumo">
           Uma introdução em vídeo, um quarto em quatro ângulos e seis atividades. Pegue um item
           por vez e clique no móvel certo para guardar: brinquedos no baú, roupas no armário,
           travesseiro e coberta na cama, livro na mesa. O item carregado aparece no hexágono escuro
@@ -24,12 +24,12 @@
         </p>
       </header>
 
-      <section class="demo__palco" aria-label="Protótipo do quarto do Beenie">
-        <div class="demo__hud" hidden>
-          <p class="demo__hud-titulo">Quarto do Beenie</p>
+      <section class="game__palco" aria-label="Protótipo do quarto do Beenie">
+        <div class="game__hud" hidden>
+          <p class="game__hud-titulo">Quarto do Beenie</p>
         </div>
 
-        <div class="demo__midia">
+        <div class="game__midia">
           <div id="video-camada" class="video-camada">
             <video
               id="video-intro"
@@ -77,25 +77,25 @@
             <button id="video-pular" class="video__pular" type="button">Pular vídeo</button>
           </div>
 
-          <div id="jogo" class="demo__canvas" hidden></div>
+          <div id="jogo" class="game__canvas" hidden></div>
         </div>
 
-        <p id="status" class="demo__status" role="status" aria-live="polite">
+        <p id="status" class="game__status" role="status" aria-live="polite">
           Carregando o protótipo…
         </p>
-        <p id="instrucoes" class="demo__instrucoes">
+        <p id="instrucoes" class="game__instrucoes">
           A introdução é um vídeo curto, com áudio. Depois, use as setas para girar o quarto,
           pegue um item por vez, clique no móvel para guardar e clique na porta para sair quando
           quiser.
         </p>
       </section>
 
-      <div class="demo__acoes">
-        <button id="rever-intro" class="demo__botao demo__botao--secundario" type="button" hidden>
+      <div class="game__acoes">
+        <button id="rever-intro" class="game__botao game__botao--secundario" type="button" hidden>
           Rever introdução
         </button>
-        <a class="demo__link" href="/demo/favo-click/">Ver demo anterior: Segure e Solte</a>
-        <a class="demo__link" href="/">Voltar ao Beever</a>
+        <a class="game__link" href="/game/favo-click/">Ver game anterior: Segure e Solte</a>
+        <a class="game__link" href="/">Voltar ao Beever</a>
       </div>
 
       <section class="arquitetura" aria-labelledby="arquitetura-titulo">
@@ -145,17 +145,17 @@
         </div>
       </section>
 
-      <footer class="demo__rodape">
-        Demo local: nenhuma partida é aberta, nenhuma moeda de verdade é creditada e nenhuma rota
+      <footer class="game__rodape">
+        Game local: nenhuma partida é aberta, nenhuma moeda de verdade é creditada e nenhuma rota
         do jogo real foi alterada. O vídeo de introdução é local e substituível: basta trocar os
         arquivos <code>intro.mp4</code> e <code>intro.webm</code>.
       </footer>
 
       <noscript>
-        <p class="demo__aviso">Este protótipo precisa de JavaScript para rodar.</p>
+        <p class="game__aviso">Este protótipo precisa de JavaScript para rodar.</p>
       </noscript>
     </main>
 
-    <script type="module" src="/js/demo/quarto-beenie/main.js"></script>
+    <script type="module" src="/js/game/quarto-beenie/main.js"></script>
   </body>
 </html>

@@ -1,13 +1,13 @@
 // Protótipo isolado do jogo "Segure e Solte".
 //
 // Nada aqui importa `partida.js`, abre sessão, fala com o banco ou credita
-// moeda. É uma demonstração de linguagem: abertura desenhada no Phaser,
+// moeda. É uma game de linguagem: abertura desenhada no Phaser,
 // minigame de clique e segure, e um placar de moedas fictícias no fim.
 //
-// O arquivo mora em `src/public/js/demo/` para o lint aplicar os globals de
+// O arquivo mora em `src/public/js/game/` para o lint aplicar os globals de
 // navegador, como acontece com os outros scripts servidos ao cliente.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 
 const LARGURA = 720;
 const ALTURA = 480;
@@ -303,7 +303,7 @@ class CenaJogo extends Phaser.Scene {
 
     this.textoRodada = this.add.text(36, 30, '', estiloTopo).setOrigin(0, 0.5);
     this.textoMoedas = this.add
-      .text(LARGURA - 36, 30, 'Moedas (demo): 0', estiloTopo)
+      .text(LARGURA - 36, 30, 'Moedas (game): 0', estiloTopo)
       .setOrigin(1, 0.5);
 
     this.add
@@ -379,7 +379,7 @@ class CenaJogo extends Phaser.Scene {
     this.ignorarPrimeiroToque = false;
 
     this.textoRodada.setText(`Rodada ${this.rodada + 1} de ${TOTAL_DE_RODADAS}`);
-    this.textoMoedas.setText(`Moedas (demo): ${this.moedas}`);
+    this.textoMoedas.setText(`Moedas (game): ${this.moedas}`);
     this.textoMeta.setText(
       `Meta: ${Math.round(this.meta.min * 100)}% a ${Math.round(this.meta.max * 100)}%`,
     );
@@ -428,13 +428,13 @@ class CenaJogo extends Phaser.Scene {
       this.acertos += 1;
       this.moedas += MOEDAS_POR_ACERTO;
       this.textoFeedback
-        .setText(`Boa! +${MOEDAS_POR_ACERTO} moedas (demo)`)
+        .setText(`Boa! +${MOEDAS_POR_ACERTO} moedas (game)`)
         .setColor('#3fbf6f');
       this.textoPorcentagem.setColor('#3fbf6f');
-      this.textoMoedas.setText(`Moedas (demo): ${this.moedas}`);
+      this.textoMoedas.setText(`Moedas (game): ${this.moedas}`);
       this.celebrar();
       anunciar(
-        `Acertou! ${Math.round(this.forca * 100)}% e ${MOEDAS_POR_ACERTO} moedas de demonstração.`,
+        `Acertou! ${Math.round(this.forca * 100)}% e ${MOEDAS_POR_ACERTO} moedas de game.`,
       );
     } else {
       this.textoFeedback
@@ -574,7 +574,7 @@ class CenaFim extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(LARGURA / 2, 242, 'Fim da demo', {
+      .text(LARGURA / 2, 242, 'Fim da game', {
         fontFamily: FONTE_DISPLAY,
         fontSize: '42px',
         color: '#ffc200',
@@ -591,7 +591,7 @@ class CenaFim extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(LARGURA / 2, 326, `+${moedas} moedas (demo)`, {
+      .text(LARGURA / 2, 326, `+${moedas} moedas (game)`, {
         fontFamily: FONTE_TEXTO,
         fontSize: '20px',
         color: '#3fbf6f',
@@ -637,7 +637,7 @@ class CenaFim extends Phaser.Scene {
     this.input.keyboard?.once('keydown-ENTER', reiniciarDemo);
 
     anunciar(
-      `Você fez ${acertos} de ${total} e ganhou ${moedas} moedas de demonstração. ` +
+      `Você fez ${acertos} de ${total} e ganhou ${moedas} moedas de game. ` +
         'Nada foi creditado no Beever.',
     );
     instrucoes.textContent =
@@ -695,13 +695,12 @@ async function iniciar() {
   anunciar('Abertura do protótipo. Clique, toque ou aperte Espaço para começar.');
 
   // Ajuda a inspecionar o protótipo no console quando aberto com ?teste=1.
-  // Não é usado pelo jogo e não expõe nada fora desta página de demo.
+  // Não é usado pelo jogo e não expõe nada fora desta página de game.
   if (new URLSearchParams(window.location.search).has('teste')) {
-    globalThis.__beeverDemoFavoClick = jogo;
+    globalThis.__beeverGameFavoClick = jogo;
   }
 }
 
-iniciar().catch((erro) => {
-  console.error(erro);
+iniciar().catch(() => {
   anunciar('Não foi possível carregar o protótipo.');
 });

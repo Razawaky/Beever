@@ -34,3 +34,17 @@ export async function ehAdministrador(idUsuario) {
   const linhas = await consultar('SELECT 1 FROM admins WHERE user_id = ? LIMIT 1', [idUsuario]);
   return linhas.length > 0;
 }
+
+/** True se o usuário é admin ou se a conta dona do perfil é admin. */
+export async function ehAdministradorOuContaDeAdministrador(idUsuario) {
+  const linhas = await consultar(
+    `SELECT 1
+       FROM users u
+  LEFT JOIN admins ad ON ad.user_id = u.id
+  LEFT JOIN admins ad_dono ON ad_dono.user_id = u.owner_user_id
+      WHERE u.id = ? AND (ad.id IS NOT NULL OR ad_dono.id IS NOT NULL)
+      LIMIT 1`,
+    [idUsuario],
+  );
+  return linhas.length > 0;
+}

@@ -2,9 +2,9 @@
 
 **Versão:** protótipo isolado em Phaser · **Atualizado em:** 2026-11-17
 
-- URL local: `/demo/quarto-beenie/`
-- URL de inspeção: `/demo/quarto-beenie/?teste=1`
-- Documento operacional: [`src/public/demo/quarto-beenie/README.md`](../src/public/demo/quarto-beenie/README.md)
+- URL local: `/game/quarto-beenie/`
+- URL de inspeção: `/game/quarto-beenie/?teste=1`
+- Documento operacional: [`src/public/game/quarto-beenie/README.md`](../src/public/game/quarto-beenie/README.md)
 
 Este documento explica a implementação da demo **O Quarto do Beenie**, feita
 como um protótipo isolado para validar a sensação de explorar o quarto em
@@ -34,7 +34,7 @@ python3 -m http.server 3410 --directory src/public
 Depois abra:
 
 ```text
-http://localhost:3410/demo/quarto-beenie/
+http://localhost:3410/game/quarto-beenie/
 ```
 
 Opção 2 — servidor do projeto:
@@ -46,12 +46,12 @@ npm run dev
 Depois abra:
 
 ```text
-http://localhost:3000/demo/quarto-beenie/
+http://localhost:3000/game/quarto-beenie/
 ```
 
 O app serve `src/public` como raiz de arquivos estáticos em `src/app.js`. A demo
 não tem rota própria e não é linkada pelo restante do jogo; ela só existe em
-`src/public/demo/quarto-beenie/`.
+`src/public/game/quarto-beenie/`.
 
 ---
 
@@ -100,15 +100,15 @@ O valor é local e serve só para o protótipo.
 ## 3. Onde estão os arquivos
 
 ```text
-src/public/demo/quarto-beenie/          # o que o navegador baixa
+src/public/game/quarto-beenie/          # o que o navegador baixa
 ├── index.html                          # página, vídeo, palco, status e painel
-├── demo.css                            # estilo isolado, responsivo e reduced-motion
+├── game.css                            # estilo isolado, responsivo e reduced-motion
 ├── intro.mp4                           # introdução placeholder
 ├── intro.webm                          # mesma introdução em WebM
 ├── poster.png                          # poster do vídeo (1280×720)
 └── README.md                           # manual curto da demo
 
-src/public/js/demo/quarto-beenie/       # lógica da demo
+src/public/js/game/quarto-beenie/       # lógica da demo
 ├── main.js                             # entrada: vídeo → Phaser
 ├── cenas/
 │   ├── CenaBoot.js                     # retratos, moeda, paredes, itens e ícones
@@ -122,29 +122,29 @@ src/public/js/demo/quarto-beenie/       # lógica da demo
 
 src/public/img/jogo/                    # arte do quarto, com prefixo da parede
 src/public/img/jogo/icones/             # ícones do item carregado
-src/public/js/vendor/demo/
+src/public/js/vendor/game/
 └── phaser.esm.min.js                   # Phaser 3.90 auto-hospedado
 ```
 
 | Arquivo | Papel |
 |---|---|
-| [`index.html`](../src/public/demo/quarto-beenie/index.html) | Estrutura da página, camada de vídeo, contêiner do canvas, `#status`, `#instrucoes` e painel que explica a arquitetura. |
-| [`demo.css`](../src/public/demo/quarto-beenie/demo.css) | Estilo da demo. Fica fora do bundle do app e inclui os breakpoints de 760 px e 560 px. |
-| [`main.js`](../src/public/js/demo/quarto-beenie/main.js) | Faz o handoff do vídeo para o Phaser, configura o jogo e liga os botões da página. |
-| [`CenaBoot.js`](../src/public/js/demo/quarto-beenie/cenas/CenaBoot.js) | Preload de `beenie-default`, `beenie-feliz`, `beenie-uou`, `beenie-estrelas`, `moeda`, `IMAGENS_DO_QUARTO` e `ICONES_DOS_ITENS`. |
-| [`CenaQuarto.js`](../src/public/js/demo/quarto-beenie/cenas/CenaQuarto.js) | Orquestra as paredes, o HUD, os hotspots, o diálogo e o hexágono do item na mão. Não desenha o cenário sozinha. |
-| [`CenaFim.js`](../src/public/js/demo/quarto-beenie/cenas/CenaFim.js) | Mostra o resumo proporcional e reinicia o estado local. |
-| [`dadosDoQuarto.js`](../src/public/js/demo/quarto-beenie/dadosDoQuarto.js) | Fonte da verdade para imagens, ícones, paredes, coordenadas, camadas, rótulos, mensagens e moedas. |
-| [`desenho.js`](../src/public/js/demo/quarto-beenie/desenho.js) | Compõe a parede PNG 600 × 600 com as camadas condicionais de itens e desenha a moldura. |
-| [`estadoDoJogo.js`](../src/public/js/demo/quarto-beenie/estadoDoJogo.js) | Objeto único com parede atual, atividades, itens guardados, item na mão e mel fictício. |
-| [`interface.js`](../src/public/js/demo/quarto-beenie/interface.js) | Publica mensagens acessíveis na página e detecta `prefers-reduced-motion`. |
+| [`index.html`](../src/public/game/quarto-beenie/index.html) | Estrutura da página, camada de vídeo, contêiner do canvas, `#status`, `#instrucoes` e painel que explica a arquitetura. |
+| [`game.css`](../src/public/game/quarto-beenie/game.css) | Estilo da demo. Fica fora do bundle do app e inclui os breakpoints de 760 px e 560 px. |
+| [`main.js`](../src/public/js/game/quarto-beenie/main.js) | Faz o handoff do vídeo para o Phaser, configura o jogo e liga os botões da página. |
+| [`CenaBoot.js`](../src/public/js/game/quarto-beenie/cenas/CenaBoot.js) | Preload de `beenie-default`, `beenie-feliz`, `beenie-uou`, `beenie-estrelas`, `moeda`, `IMAGENS_DO_QUARTO` e `ICONES_DOS_ITENS`. |
+| [`CenaQuarto.js`](../src/public/js/game/quarto-beenie/cenas/CenaQuarto.js) | Orquestra as paredes, o HUD, os hotspots, o diálogo e o hexágono do item na mão. Não desenha o cenário sozinha. |
+| [`CenaFim.js`](../src/public/js/game/quarto-beenie/cenas/CenaFim.js) | Mostra o resumo proporcional e reinicia o estado local. |
+| [`dadosDoQuarto.js`](../src/public/js/game/quarto-beenie/dadosDoQuarto.js) | Fonte da verdade para imagens, ícones, paredes, coordenadas, camadas, rótulos, mensagens e moedas. |
+| [`desenho.js`](../src/public/js/game/quarto-beenie/desenho.js) | Compõe a parede PNG 600 × 600 com as camadas condicionais de itens e desenha a moldura. |
+| [`estadoDoJogo.js`](../src/public/js/game/quarto-beenie/estadoDoJogo.js) | Objeto único com parede atual, atividades, itens guardados, item na mão e mel fictício. |
+| [`interface.js`](../src/public/js/game/quarto-beenie/interface.js) | Publica mensagens acessíveis na página e detecta `prefers-reduced-motion`. |
 
-O Phaser fica em `src/public/js/vendor/demo/` para respeitar a CSP
+O Phaser fica em `src/public/js/vendor/game/` para respeitar a CSP
 `scriptSrc 'self'` de `src/app.js`: não há CDN, script inline nem dependência
 externa em tempo de execução.
 
 O carregador de imagens usa `loader.imageLoadType: 'HTMLImageElement'` em
-[`main.js`](../src/public/js/demo/quarto-beenie/main.js). O padrão do Phaser
+[`main.js`](../src/public/js/game/quarto-beenie/main.js). O padrão do Phaser
 baixa cada PNG por XHR e o entrega à tag `<img>` como uma URL `blob:`, que a
 CSP `img-src 'self' data:` bloqueia. Com o carregamento direto, as imagens
 continuam vindo de `/img/jogo/` sem afrouxar a política.
@@ -248,7 +248,7 @@ teclado e os leitores de tela tenham um ponto de entrada.
 
 ## 6. Dados: paredes, camadas e hotspots
 
-[`dadosDoQuarto.js`](../src/public/js/demo/quarto-beenie/dadosDoQuarto.js) é a
+[`dadosDoQuarto.js`](../src/public/js/game/quarto-beenie/dadosDoQuarto.js) é a
 fonte da verdade. A cena não sabe o que é uma cama ou um baú; ela interpreta o
 tipo do hotspot e consulta o estado.
 
@@ -329,7 +329,7 @@ depois que o item sai do cenário.
 
 ## 7. Estado compartilhado
 
-[`estadoDoJogo.js`](../src/public/js/demo/quarto-beenie/estadoDoJogo.js) é um
+[`estadoDoJogo.js`](../src/public/js/game/quarto-beenie/estadoDoJogo.js) é um
 singleton que estende `Phaser.Events.EventEmitter`:
 
 ```js
@@ -480,7 +480,7 @@ aparecem só no hover.
 
 ## 10. Teste manual
 
-1. Abra `/demo/quarto-beenie/`.
+1. Abra `/game/quarto-beenie/`.
 2. Deixe o vídeo terminar ou clique em “Pular introdução”.
 3. Gire as quatro paredes com `←`/`→` ou com os botões laterais. O hexágono
    escuro preso ao canto superior esquerdo deve começar vazio e continuar no

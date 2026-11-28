@@ -80,7 +80,7 @@ export async function listarVersoesDaCelula(idCelula) {
  *
  * A trilha usa para dois fins: saber se a célula tem conteúdo e perguntar ao
  * validador se esse conteúdo dá para jogar. Antes só os ids voltavam, e a
- * consequência foi um botão "Jogar" em célula com conteúdo de demonstração.
+ * consequência foi um botão "Jogar" em célula com conteúdo de game.
  */
 export async function listarConteudoAtualDasCelulas(idsDeCelula = []) {
   if (idsDeCelula.length === 0) return [];

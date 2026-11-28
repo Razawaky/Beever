@@ -125,7 +125,7 @@ describe('Quarto do Beenie na trilha', opcoes, () => {
     assert.match(pagina.text, /data-quarto-beenie-integrado="1"/);
     assert.match(pagina.text, new RegExp(`data-celula-id="${quarto.id}"`));
     assert.match(pagina.text, /data-csrf-token="[^"]+"/);
-    assert.ok(!pagina.text.includes('demo__rodape'), 'o rodapé da demo foi retirado');
+    assert.ok(!pagina.text.includes('game__rodape'), 'o rodapé da demo foi retirado');
     assert.ok(!pagina.text.includes('Demo local: nenhuma partida'), 'o texto do rodapé não aparece');
     assert.ok(!pagina.text.includes('quarto-beenie-frame'), 'não há mais iframe');
     assert.ok(!pagina.text.includes('id="jogo-barra-caixa"'), 'a barra branca da casca não aparece');

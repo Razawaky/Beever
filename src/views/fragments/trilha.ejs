@@ -36,9 +36,8 @@
           data-proxima-faixa="<%= promocaoFaixa.proximaFaixa.code %>"
           aria-label="Desbloqueio da próxima faixa"
         >
-          <div id="promocao-faixa-card" class="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <%- include('../partials/ui/mascote', { pose: 'click_amazed', decorativa: true, classe: 'mx-auto h-28 w-auto shrink-0 sm:mx-0' }) %>
-            <div class="flex-1">
+          <div id="promocao-faixa-card">
+            <div>
               <p class="text-xs font-semibold uppercase tracking-wide text-tinta-suave">Parabéns!</p>
               <h2 class="mt-1 font-display text-2xl text-tinta">Você concluiu a faixa <%= promocaoFaixa.faixaAtual.name %>!</h2>
               <p class="mt-2 text-sm text-tinta-suave">

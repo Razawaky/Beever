@@ -100,7 +100,7 @@ function nomeDoGrupo(quantidade) {
  * pólen conta retroativo porque a soma é do livro.
  */
 export async function garantirParticipacao(idUsuario, agora = new Date()) {
-  if (await adminsRepository.ehAdministrador(idUsuario)) return null;
+  if (await adminsRepository.ehAdministradorOuContaDeAdministrador(idUsuario)) return null;
 
   const semana = semanaDe(agora);
 

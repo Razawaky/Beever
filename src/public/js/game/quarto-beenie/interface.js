@@ -1,5 +1,5 @@
 // Pontes pequenas entre as cenas Phaser e a página ao redor.
-// A demo é isolada: nada aqui fala com o servidor ou com o jogo real.
+// A game é isolada: nada aqui fala com o servidor ou com o jogo real.
 
 const status = document.getElementById('status');
 const instrucoes = document.getElementById('instrucoes');

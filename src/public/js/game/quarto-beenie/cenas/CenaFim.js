@@ -1,10 +1,10 @@
-// Fim da demo: resumo do que foi arrumado e do mel fictício.
+// Fim da game: resumo do que foi arrumado e do mel fictício.
 // O jogador pode sair pela porta a qualquer momento; a recompensa é a soma
 // das atividades concluídas, não um prêmio por completar tudo.
 // O botão reinicia o quarto sem passar pelo vídeo de novo. Para rever a
 // introdução, a própria página oferece o botão "Rever introdução".
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 import { CORES, FONTES, LARGURA, criarFundoEscuro } from '../desenho.js';
 import { IDS_DAS_TAREFAS, estado } from '../estadoDoJogo.js';
 import { estrelasRecebidas, observarEstrelasDoServidor, observarProximaCelula, observarRecompensas, proximaCelulaRecebida, publicarFim, recompensasRecebidas } from '../integracao.js';
@@ -13,7 +13,7 @@ import { SEM_MOVIMENTO, anunciar, definirInstrucoes } from '../interface.js';
 const TAMANHO_DA_NOTA = Object.freeze({ largura: 198, altura: 234 });
 const POSICAO_DAS_ESTRELAS = 366;
 
-// A demo isolada não tem servidor, mas usa a mesma faixa da RN-030: sair sem
+// A game isolada não tem servidor, mas usa a mesma faixa da RN-030: sair sem
 // arrumar nada vale zero, até um erro vale três, até três vale duas e o resto
 // cai no piso de uma estrela.
 function estrelasDemo(concluidas, total) {
@@ -58,7 +58,7 @@ export class CenaFim extends Phaser.Scene {
     const tudoPronto = concluidas.length === total;
     const nadaFeito = concluidas.length === 0;
 
-    // A demo isolada não tem ouvinte; a atividade integrada usa este aviso para
+    // A game isolada não tem ouvinte; a atividade integrada usa este aviso para
     // fechar a partida com o mesmo crédito que o servidor calcularia.
     publicarFim({ tarefas: concluidas, total });
 

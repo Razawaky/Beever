@@ -204,7 +204,7 @@ describe('varredura de segurança', opcoes, () => {
     });
 
     it('o quarto integrado pode ser encaixado só pela própria origem', async () => {
-      const resposta = await request(app).get('/demo/quarto-beenie/').set('Accept', 'text/html').expect(200);
+      const resposta = await request(app).get('/game/quarto-beenie/').set('Accept', 'text/html').expect(200);
       const csp = resposta.headers['content-security-policy'];
 
       assert.match(csp, /frame-ancestors 'self'/, 'o iframe da atividade precisa desta folga');

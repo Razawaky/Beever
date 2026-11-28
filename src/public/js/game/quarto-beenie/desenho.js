@@ -7,7 +7,7 @@
 // O estado é consultado para escolher as camadas visíveis: itens que saíram do
 // cenário, móveis abertos/fechados, cama arrumada e cortina aberta.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 import { ARTE } from './dadosDoQuarto.js';
 import { estado } from './estadoDoJogo.js';
 

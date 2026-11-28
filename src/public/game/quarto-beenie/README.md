@@ -1,13 +1,13 @@
 # O Quarto do Beenie — protótipo
 
-Demo isolada em Phaser para validar o quarto em quatro ângulos com a arte nova
+Game isolada em Phaser para validar o quarto em quatro ângulos com a arte nova
 em PNG. Ela não abre partidas, não credita moedas reais e não altera nenhuma rota
 do Beever.
 
-- URL local: `/demo/quarto-beenie/`
-- URL de inspeção: `/demo/quarto-beenie/?teste=1`
-- Versão anterior: `/demo/favo-click/`
-- Documento técnico: [`docs/34-DEMO-QUARTO-BEENIE.md`](../../../../docs/34-DEMO-QUARTO-BEENIE.md)
+- URL local: `/game/quarto-beenie/`
+- URL de inspeção: `/game/quarto-beenie/?teste=1`
+- Versão anterior: `/game/favo-click/`
+- Documento técnico: [`docs/34-GAME-QUARTO-BEENIE.md`](../../../../docs/34-GAME-QUARTO-BEENIE.md)
 
 ## Fluxo
 
@@ -47,7 +47,7 @@ do Beever.
 | Arquivo | Papel |
 | --- | --- |
 | `index.html` | Página, camada de vídeo, status acessível e explicação da arquitetura. |
-| `demo.css` | Estilo isolado da demo; não entra no bundle do app. |
+| `game.css` | Estilo isolado da game; não entra no bundle do app. |
 | `main.js` | Handoff vídeo → Phaser, configuração do jogo e botões da página. |
 | `cenas/CenaBoot.js` | Preload dos retratos, moeda, paredes, itens e ícones. |
 | `cenas/CenaQuarto.js` | Rotação, diálogo, hotspots, hexágono da mão e regras de pegar/guardar. |
@@ -147,7 +147,7 @@ Para a camada correspondente, adicione um objeto em `visuais` com `id`,
 
 ## Teste manual
 
-1. Abra `/demo/quarto-beenie/`.
+1. Abra `/game/quarto-beenie/`.
 2. Deixe o vídeo terminar ou clique em "Pular introdução".
 3. Gire as quatro paredes com `←`/`→` ou com os botões laterais. O hexágono
    escuro no canto superior esquerdo, preso à borda do canvas, deve começar
@@ -166,7 +166,7 @@ Para a camada correspondente, adicione um objeto em `visuais` com `id`,
    Direita. Nenhum deles responde ao clique.
 9. Ao pegar um item, confira que o ícone dele aparece no hexágono; ao guardar, o
    hexágono volta a ficar vazio. Tente pegar um segundo item antes de guardar o
-   primeiro: a demo deve recusar, explicar que só cabe um item por vez e manter
+   primeiro: a game deve recusar, explicar que só cabe um item por vez e manter
    o ícone do primeiro item.
 10. Clique na porta logo no começo: o resultado deve mostrar "Você saiu do
     quarto", 0 mel e 0/6 atividades.

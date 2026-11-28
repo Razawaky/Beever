@@ -2,7 +2,7 @@
 // Agora o baú é uma atividade de pegar os brinquedos e guardar, resolvida em
 // CenaQuarto.js. Esta cena não é registrada em main.js.
 
-import * as Phaser from '/js/vendor/demo/phaser.esm.min.js';
+import * as Phaser from '/js/vendor/game/phaser.esm.min.js';
 import {
   ALTURA,
   CORES,
@@ -81,7 +81,7 @@ export class CenaMinigame extends Phaser.Scene {
       .setDepth(3);
 
     this.textoMoedas = this.add
-      .text(552, 86, 'Mel (demo): 0', {
+      .text(552, 86, 'Mel (game): 0', {
         fontFamily: FONTES.texto,
         fontSize: '12px',
         color: '#f5e8c8',
@@ -188,7 +188,7 @@ export class CenaMinigame extends Phaser.Scene {
     this.textoMeta.setText(
       `Meta: ${Math.round(this.meta.min * 100)}% a ${Math.round(this.meta.max * 100)}%`,
     );
-    this.textoMoedas.setText(`Mel (demo): ${this.moedas}`);
+    this.textoMoedas.setText(`Mel (game): ${this.moedas}`);
     this.atualizarVisual();
 
     anunciar(
@@ -232,11 +232,11 @@ export class CenaMinigame extends Phaser.Scene {
       this.moedas += MOEDAS_POR_ACERTO;
       this.corFeedback = '#3fbf6f';
       this.corPorcentagem = '#3fbf6f';
-      this.textoFeedback.setText(`Boa! +${MOEDAS_POR_ACERTO} mel (demo)`);
-      this.textoMoedas.setText(`Mel (demo): ${this.moedas}`);
+      this.textoFeedback.setText(`Boa! +${MOEDAS_POR_ACERTO} mel (game)`);
+      this.textoMoedas.setText(`Mel (game): ${this.moedas}`);
       this.celebrar();
       anunciar(
-        `Acertou! ${Math.round(this.forca * 100)}% e ${MOEDAS_POR_ACERTO} de mel de demonstração.`,
+        `Acertou! ${Math.round(this.forca * 100)}% e ${MOEDAS_POR_ACERTO} de mel de game.`,
       );
     } else {
       this.corFeedback = '#ff8a65';
@@ -407,7 +407,7 @@ export class CenaMinigame extends Phaser.Scene {
       .setDepth(52);
 
     this.add
-      .text(LARGURA / 2, 278, `+${this.moedas} mel (demo)`, {
+      .text(LARGURA / 2, 278, `+${this.moedas} mel (game)`, {
         fontFamily: FONTES.texto,
         fontSize: '20px',
         color: '#3fbf6f',
@@ -420,7 +420,7 @@ export class CenaMinigame extends Phaser.Scene {
       .text(
         LARGURA / 2,
         316,
-        'Este valor é só da demo.\nNada é creditado no Beever.',
+        'Este valor é só da game.\nNada é creditado no Beever.',
         {
           fontFamily: FONTES.texto,
           fontSize: '13px',
@@ -471,7 +471,7 @@ export class CenaMinigame extends Phaser.Scene {
     });
 
     anunciar(
-      `Baú aberto com ${this.acertos} de ${TOTAL_DE_RODADAS} acertos e ${this.moedas} de mel de demonstração.`,
+      `Baú aberto com ${this.acertos} de ${TOTAL_DE_RODADAS} acertos e ${this.moedas} de mel de game.`,
     );
     definirInstrucoes('Clique em “Voltar ao quarto” ou aperte Enter para continuar.');
   }
