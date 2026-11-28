@@ -167,7 +167,7 @@ function pontosDoHexagonoArredondado(raio, curva, segmentos = 6) {
 }
 
 const INSTRUCOES_PADRAO =
-  'Use as setas ← → ou os botões laterais para girar o quarto. Clique nos objetos para pegar e guardar um item por vez. Clique na porta para sair quando quiser; o mel é proporcional ao que arrumou.';
+  'Use as setas ← → ou os botões laterais para girar o quarto. Clique nos objetos para pegar e guardar um item por vez. Clique na porta para sair quando quiser; a mesada é proporcional ao que arrumou.';
 
 function hotspotDisponivel(hotspot) {
   if (hotspot.tarefa && estado.tarefas[hotspot.tarefa]) return false;

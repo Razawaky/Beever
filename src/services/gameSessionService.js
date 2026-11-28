@@ -145,7 +145,7 @@ function resultadoGravado(partida) {
  * Separado de `fechar` para a função não virar uma escada — aqui é a parte que
  * escreve, lá é a que confere.
  */
-async function creditarPartida(conexao, { idUsuario, token, partida, celula, erros, pontuacao, semRespostas = false }) {
+async function creditarPartida(conexao, { idUsuario, token, partida, celula, erros, pontuacao, total = 0, semRespostas = false }) {
   // Trava a partida antes de qualquer escrita. Duas conclusões ao mesmo tempo
   // viram uma: a segunda espera, encontra a partida já fechada e devolve o
   // resultado dela em vez de creditar outra vez.
@@ -155,7 +155,7 @@ async function creditarPartida(conexao, { idUsuario, token, partida, celula, err
   const tentativa = await progressService.registrarTentativa(
     idUsuario,
     partida.cell_id,
-    { erros, pontuacao, concluiu: true, semRespostas },
+    { erros, pontuacao, concluiu: true, semRespostas, total },
     conexao,
   );
 
@@ -246,7 +246,7 @@ export async function fechar(idUsuario, token, { respostas = [] } = {}) {
     { chave: `partida:${token}`, idUsuario, operacao: 'partida.fechar' },
     {
       executar: (conexao) =>
-        creditarPartida(conexao, { idUsuario, token, partida, celula, erros, pontuacao, semRespostas }),
+        creditarPartida(conexao, { idUsuario, token, partida, celula, erros, pontuacao, total, semRespostas }),
       aoRepetir: async () => resultadoGravado(await gameSessionsRepository.buscarPorToken(token)),
     },
   );

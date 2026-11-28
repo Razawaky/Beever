@@ -71,10 +71,16 @@ export class CenaFim extends Phaser.Scene {
     const subtitulo = tudoPronto
       ? ''
       : nadaFeito
-        ? 'Você saiu sem concluir atividades. O mel é proporcional ao que foi feito.'
-        : 'Você saiu antes de terminar. O mel é proporcional ao que foi feito.';
+        ? 'Você saiu sem concluir atividades.'
+        : 'Você saiu antes de terminar.';
 
     const nota = notaPorTarefas(concluidas.length, total);
+    const chaveSomFim =
+      nota.chave === 'score-otimo' || nota.chave === 'score-muito-bom'
+        ? 'beever-win'
+        : 'beever-lose';
+    this.sound.play(chaveSomFim, { volume: 0.7 });
+
     let estrelas = estrelasRecebidas() ?? estrelasDemo(concluidas.length, total);
     this.estrelas = estrelas;
 
@@ -296,7 +302,10 @@ export class CenaFim extends Phaser.Scene {
     this.continuando = true;
 
     if (Number(this.estrelas) < 1) {
-      window.location.reload();
+      estado.reiniciar();
+      const controleSom = document.getElementById('jogo-som-controle');
+      if (controleSom) controleSom.hidden = false;
+      this.scene.start('quarto');
       return;
     }
 

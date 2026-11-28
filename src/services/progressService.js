@@ -18,30 +18,36 @@ import * as contentService from './contentService.js';
  * `game_sessions`, e quem os escreve é o `GameSessionService` (T-06.5).
  */
 
-/** RN-030: erros viram estrelas. Sem vidas — errar muito nunca bloqueia. */
-const FAIXAS_DE_ESTRELA = [
-  { ateErros: 1, estrelas: 3 },
-  { ateErros: 3, estrelas: 2 },
-];
-
-/** Concluiu com muitos erros ainda vale uma estrela. É o piso da RN-030. */
-const ESTRELA_MINIMA = 1;
-
 /**
- * Quantas estrelas a tentativa vale (RN-030). Quem não concluiu fica em zero:
- * não é punição, é só ausência de resultado — a célula continua aberta.
+ * Quantas estrelas a tentativa vale. Proporcional ao desempenho: a nota
+ * considera acertos sobre o total, para que errar tudo não renda o mesmo que
+ * acertar quase tudo.
  *
+ * Quem não concluiu fica em zero: não é punição, é ausência de resultado.
  * `semRespostas` é a exceção do Quarto do Beenie: sair sem arrumar nada fecha a
- * partida e conclui a célula, mas não rende estrela nenhuma. Fora desse caso,
- * o piso de uma estrela continua valendo para quem errou muito.
+ * partida e conclui a célula, mas não rende estrela nenhuma.
  *
  * Pura, para poder ser testada sem banco.
  */
-export function estrelasPara(erros, concluiu, semRespostas = false) {
-  if (!concluiu || semRespostas) return 0;
+export function estrelasPara(erros, concluiu, semRespostasOuOpcoes = false, totalLegado = 0) {
+  const opcoes =
+    semRespostasOuOpcoes && typeof semRespostasOuOpcoes === 'object'
+      ? semRespostasOuOpcoes
+      : { semRespostas: semRespostasOuOpcoes, total: totalLegado };
+  const semRespostas = Boolean(opcoes.semRespostas);
+  const total = Number(opcoes.total ?? 0);
 
-  const faixa = FAIXAS_DE_ESTRELA.find((linha) => Number(erros) <= linha.ateErros);
-  return faixa ? faixa.estrelas : ESTRELA_MINIMA;
+  if (!concluiu || semRespostas) return 0;
+  if (!Number.isInteger(total) || total <= 0) return 0;
+
+  const errosNumero = Math.max(0, Number(erros));
+  const acertos = Math.max(0, total - errosNumero);
+  const proporcao = acertos / total;
+
+  if (proporcao >= 1) return 3;
+  if (proporcao >= 2 / 3) return 2;
+  if (proporcao >= 1 / 3) return 1;
+  return 0;
 }
 
 /**
@@ -57,7 +63,7 @@ export function estrelasPara(erros, concluiu, semRespostas = false) {
 export async function registrarTentativa(
   idUsuario,
   idCelula,
-  { erros = 0, pontuacao = 0, concluiu = false, semRespostas = false },
+  { erros = 0, pontuacao = 0, concluiu = false, semRespostas = false, total = 0 },
   conexao = null,
 ) {
   const errosNumero = Number(erros);
@@ -65,12 +71,17 @@ export async function registrarTentativa(
     throw erroValidacao('A contagem de erros precisa ser um inteiro não negativo');
   }
 
+  const totalNumero = Number(total);
+  if (!Number.isInteger(totalNumero) || totalNumero < 0) {
+    throw erroValidacao('O total de itens avaliados precisa ser um inteiro não negativo');
+  }
+
   // Confere o pré-requisito, não o estado atual: célula já concluída pode ser
   // repetida, célula travada não pode ser jogada.
   const { celula } = await contentService.abrirCelula(idUsuario, idCelula);
   const codigosDeFaixa = await contentService.faixasDoJogador(idUsuario);
 
-  const estrelas = estrelasPara(errosNumero, concluiu, semRespostas);
+  const estrelas = estrelasPara(errosNumero, concluiu, { semRespostas, total: totalNumero });
   const gravar = async (c) => {
     await progressRepository.registrarTentativa(c, {
       idUsuario,
