@@ -1,0 +1,125 @@
+<%#
+  Galeria pública do Beever: bastidores e processo de criação.
+  Usa a identidade visual da landing (fundo breu, mel/cera, fontes do projeto).
+-%>
+<%- include('../partials/landing/coluna-de-mel') %>
+<%- include('../partials/landing/cabecalho') %>
+
+<main class="bg-breu text-cera">
+  <section class="relative isolate overflow-hidden bg-breu">
+    <div class="camada-de-favos camada-meio favos-de-fundo" data-parallax="0.18" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl px-6 py-16 sm:py-20">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-mel">Bastidores da colmeia</p>
+        <h1 class="mt-3 font-display text-4xl leading-tight text-cera sm:text-5xl">Galeria da Colmeia</h1>
+        <p class="mt-4 max-w-2xl text-base text-cera/75 sm:text-lg">
+          Um olhar por trás do processo de criação do Beever: mascote, interface, ícones e detalhes que deram forma à experiência.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-breu">
+    <div class="mx-auto max-w-6xl px-6 pb-16 pt-4 sm:pb-20 sm:pt-6">
+      <div id="galeria-grade" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <% itens.forEach((item) => { %>
+          <% const tipo = item.tipo || 'imagem'; const src = item.src || item.imagem; %>
+          <article class="galeria-card mb-4 break-inside-avoid overflow-hidden rounded-favo border border-white/10 bg-white/5 shadow-sm">
+            <button
+              type="button"
+              class="galeria-abrir group block w-full focus-visible:outline-[3px] focus-visible:outline-ambar focus-visible:outline-offset-2"
+              data-tipo="<%= tipo %>"
+              data-src="<%= src %>"
+              data-poster="<%= item.poster || '' %>"
+              data-legenda="<%= item.legenda %>"
+              data-alt="<%= item.titulo || 'Arte da galeria do Beever' %>"
+              aria-label="<%= tipo === 'video' ? 'Ampliar vídeo da galeria' : 'Ampliar imagem da galeria' %>"
+            >
+              <% if (tipo === 'video') { %>
+                <video
+                  src="<%= src %>"
+                  <% if (item.poster) { %>poster="<%= item.poster %>"<% } %>
+                  preload="metadata"
+                  muted
+                  playsinline
+                  class="block h-auto w-full border border-white/10 bg-cera/10 transition duration-300 group-hover:brightness-110"
+                ></video>
+              <% } else { %>
+                <img
+                  src="<%= src %>"
+                  alt="<%= item.titulo || 'Arte da galeria do Beever' %>"
+                  loading="lazy"
+                  class="block h-auto w-full border border-white/10 bg-cera/10 transition duration-300 group-hover:brightness-110 group-hover:scale-[1.01]"
+                />
+              <% } %>
+            </button>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div
+  id="galeria-lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-breu/90 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-label="Imagem ampliada da galeria"
+>
+  <div class="relative w-full max-w-6xl">
+    <button
+      type="button"
+      id="galeria-lightbox-anterior"
+      class="absolute left-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-pilula border border-white/20 bg-breu/80 text-cera transition hover:border-mel hover:text-mel focus-visible:outline-[3px] focus-visible:outline-ambar focus-visible:outline-offset-2 sm:left-2"
+      aria-label="Imagem anterior"
+    >
+      <span aria-hidden="true" class="text-2xl leading-none">&#8249;</span>
+    </button>
+
+    <div class="relative mx-12 rounded-favo border border-white/10 bg-zinc-950 p-3 shadow-2xl sm:mx-16 sm:p-4">
+      <button
+        type="button"
+        id="galeria-lightbox-fechar"
+        class="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-pilula border border-white/20 bg-zinc-900/90 text-cera transition hover:border-mel hover:text-mel focus-visible:outline-[3px] focus-visible:outline-ambar focus-visible:outline-offset-2 sm:right-4 sm:top-4"
+        aria-label="Fechar imagem ampliada"
+      >
+        <span aria-hidden="true" class="text-xl leading-none">&times;</span>
+      </button>
+
+      <figure class="overflow-hidden rounded-favo">
+        <div id="galeria-lightbox-midia" class="overflow-hidden">
+          <img
+            id="galeria-lightbox-imagem"
+            src=""
+            alt=""
+            class="max-h-[72vh] w-full border border-white/10 bg-cera/10 object-contain transition-[transform,opacity] duration-300 ease-out"
+          />
+          <video
+            id="galeria-lightbox-video"
+            src=""
+            controls
+            playsinline
+            class="hidden max-h-[72vh] w-full border border-white/10 bg-cera/10 object-contain transition-[transform,opacity] duration-300 ease-out"
+          ></video>
+        </div>
+        <figcaption id="galeria-lightbox-legenda-wrap" class="border-t border-white/10 px-1 py-4 sm:px-2">
+          <p id="galeria-lightbox-legenda" class="text-sm leading-relaxed text-cera/80 sm:text-base"></p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <button
+      type="button"
+      id="galeria-lightbox-proxima"
+      class="absolute right-0 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-pilula border border-white/20 bg-breu/80 text-cera transition hover:border-mel hover:text-mel focus-visible:outline-[3px] focus-visible:outline-ambar focus-visible:outline-offset-2 sm:right-2"
+      aria-label="Próxima imagem"
+    >
+      <span aria-hidden="true" class="text-2xl leading-none">&#8250;</span>
+    </button>
+  </div>
+</div>
+
+<%- include('../partials/landing/rodape') %>

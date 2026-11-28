@@ -22,6 +22,27 @@ let valores = [];
 // Uma linha montada por categoria, para atualizar sem redesenhar.
 let linhas = [];
 let token = null;
+let iniciado = false;
+
+function prefereMenosMovimento() {
+  return (
+    document.body?.classList?.contains('a11y-movimento-reduzido') ||
+    document.documentElement?.classList?.contains('a11y-movimento-reduzido') ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function pop(el) {
+  if (!el || prefereMenosMovimento()) return;
+  el.animate(
+    [
+      { transform: 'scale(1)', offset: 0 },
+      { transform: 'scale(1.3)', offset: 0.4 },
+      { transform: 'scale(1)', offset: 1 },
+    ],
+    { duration: 180, easing: 'ease-out' },
+  );
+}
 
 function distribuido() {
   return valores.reduce((soma, valor) => soma + valor, 0);
@@ -86,12 +107,13 @@ function criarLinha(categoria, indice) {
 
 function atualizar() {
   const sobrando = restante();
-
   painelDoRestante.textContent =
     sobrando === 0 ? 'Tudo distribuído!' : `Faltam repartir ${sobrando} de ${conteudo.total} de mel`;
 
   linhas.forEach((linha, indice) => {
-    linha.valor.textContent = String(valores[indice]);
+    const novoTexto = String(valores[indice]);
+    if (iniciado && linha.valor.textContent !== novoTexto) pop(linha.valor);
+    linha.valor.textContent = novoTexto;
     linha.tirar.disabled = valores[indice] === 0;
     linha.colocar.disabled = sobrando < conteudo.passo;
   });
@@ -126,6 +148,7 @@ async function comecar() {
       ...conteudo.categorias.map((categoria, indice) => criarLinha(categoria, indice)),
     );
     atualizar();
+    iniciado = true;
     enunciado.focus?.();
   } catch (erro) {
     mostrarErro(erro.message);

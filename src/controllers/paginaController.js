@@ -15,7 +15,7 @@ import * as streakService from '../services/streakService.js';
 import * as tasksService from '../services/tasksService.js';
 import * as vaultService from '../services/vaultService.js';
 import { env } from '../config/env.js';
-import { CATEGORIAS_GALERIA, ITENS_GALERIA } from '../config/galeria.js';
+import { ITENS_GALERIA } from '../config/galeria.js';
 import { googleConfigurado } from '../config/google.js';
 import { mascote } from '../config/mascote.js';
 import { idContaDaSessao } from '../middlewares/requireAuth.js';
@@ -100,8 +100,7 @@ export const galeria = (req, res) =>
     titulo: 'Galeria — Beever',
     classeBody: 'min-h-screen bg-breu text-cera antialiased',
     itens: ITENS_GALERIA,
-    categorias: CATEGORIAS_GALERIA,
-    scripts: ['/js/galeria.js'],
+    scripts: ['/js/vendor/lenis.min.js', '/js/landing.js', '/js/galeria.js'],
   });
 
 export const login = (req, res) => {

@@ -25,7 +25,7 @@ function mover(posicao, destino) {
   if (destino < 0 || destino >= itens.length) return;
 
   [itens[posicao], itens[destino]] = [itens[destino], itens[posicao]];
-  desenhar();
+  desenhar(true);
   salvarProgresso(itens.map((item) => item.id));
   anunciar(`${itens[destino].texto} agora está na posição ${destino + 1} de ${itens.length}.`);
 
@@ -49,6 +49,14 @@ function criarSeta(posicao, direcao) {
   return botao;
 }
 
+function prefereMenosMovimento() {
+  return (
+    document.body?.classList?.contains('a11y-movimento-reduzido') ||
+    document.documentElement?.classList?.contains('a11y-movimento-reduzido') ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 function criarLinha(item, posicao) {
   const linha = document.createElement('li');
   const numero = document.createElement('span');
@@ -56,6 +64,7 @@ function criarLinha(item, posicao) {
   const setas = document.createElement('div');
 
   linha.className = 'flex items-center gap-3 rounded-favo border-2 border-linha bg-white p-3';
+  linha.dataset.itemId = String(item.id);
   numero.className = 'font-display text-xl text-tinta-suave tabular-nums';
   numero.textContent = `${posicao + 1}º`;
   texto.className = 'flex-1 font-medium text-tinta';
@@ -67,8 +76,41 @@ function criarLinha(item, posicao) {
   return linha;
 }
 
-function desenhar() {
+function desenhar(animar = false) {
+  const primeiras = new Map();
+  if (animar && !prefereMenosMovimento()) {
+    lista.querySelectorAll('[data-item-id]').forEach((el) => {
+      primeiras.set(el.dataset.itemId, el.getBoundingClientRect());
+    });
+  }
+
   lista.replaceChildren(...itens.map((item, posicao) => criarLinha(item, posicao)));
+
+  if (!primeiras.size) return;
+
+  lista.querySelectorAll('[data-item-id]').forEach((el) => {
+    const antes = primeiras.get(el.dataset.itemId);
+    if (!antes) return;
+    const depois = el.getBoundingClientRect();
+    const deltaY = antes.top - depois.top;
+    if (Math.abs(deltaY) < 1) return;
+
+    el.style.transition = 'none';
+    el.style.transform = `translateY(${deltaY}px)`;
+    el.style.zIndex = deltaY !== 0 ? '1' : '';
+    // força reflow
+    void el.offsetWidth; // eslint-disable-line no-unused-expressions
+    el.style.transition = 'transform 220ms ease';
+    el.style.transform = '';
+
+    const limpar = () => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.zIndex = '';
+    };
+    el.addEventListener('transitionend', limpar, { once: true });
+    setTimeout(limpar, 260);
+  });
 }
 
 botaoConfirmar.addEventListener('click', async () => {
