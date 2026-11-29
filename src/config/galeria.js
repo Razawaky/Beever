@@ -29,6 +29,12 @@ export const ITENS_GALERIA = [
     titulo: "Modelo 3D do Beenie (vídeo)",
   },
   {
+    tipo: "video",
+    src: "/img/galeria/beenie_tpose.webm",
+    legenda: "Beenie renderizado T-Pose",
+    titulo: "Beenie T-Pose (vídeo)",
+  },
+  {
     imagem: "/img/galeria/beenie_ensinando.webp",
     legenda: "",
     titulo: "Beenie ensinando",
