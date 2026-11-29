@@ -86,8 +86,12 @@ async function resolverTroca(conexao, { idUsuario, item, preco, idUnidadeTrocada
   }
 
   // O desconto nunca passa do preço: mel de troco não existe, a compra é que
-  // sai de graça.
-  return { id: unidade.id, desconto: Math.min(Number(unidade.current_value), preco) };
+  // sai de graça. Cosmético não entrega a unidade antiga — só ganha desconto.
+  return {
+    id: unidade.id,
+    desconto: Math.min(Number(unidade.current_value), preco),
+    consomeItem: itemsService.trocaConsomeItemAnterior(item),
+  };
 }
 
 /**
@@ -145,8 +149,9 @@ async function registrarCompra(conexao, { idUsuario, item, preco, idUnidadeTroca
     valorInicial: preco,
   });
 
-  // A unidade entregue sai do inventário pelo valor que virou desconto.
-  if (troca) await inventoryRepository.marcarComoVendido(conexao, troca.id, desconto);
+  // Cosmético só recebe desconto: a unidade antiga fica em mãos. Nos bens,
+  // ela sai do inventário pelo valor que virou desconto.
+  if (troca?.consomeItem) await inventoryRepository.marcarComoVendido(conexao, troca.id, desconto);
 
   // O escudo tem espelho em `streaks.shields_available`, e ele é refeito na
   // mesma transação da compra (RN-022).

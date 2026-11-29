@@ -16,6 +16,15 @@ export async function obterAtivo(idItem) {
   return item;
 }
 
+/**
+ * Cosmético não tem valor patrimonial: o `upgrade_of_item_id` dele só libera
+ * desconto. A unidade anterior continua em mãos — não é dada como entrada nem
+ * sai do inventário, porque trocar uma aparência não rende nada ao jogador.
+ */
+export function trocaConsomeItemAnterior(item) {
+  return !item.cosmetic_kind;
+}
+
 /** O que um requisito exige do jogador, na língua da criança. Null quer dizer cumprido. */
 function avaliarRequisito(requisito, { nivel, idsPossuidos, patrimonio }) {
   switch (requisito.requirement_type) {

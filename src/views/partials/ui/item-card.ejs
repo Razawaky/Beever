@@ -2,7 +2,21 @@
   Card do item na vitrine (RF-LOJ-03), simplificado: tipo, nome, descrição e valor.
   Os números já vêm respondidos pelo `shopService`, com a regra da faixa aplicada (RN-038).
 %>
-<article class="flex flex-col justify-between rounded-favo bg-white p-6 shadow-md">
+<%
+  // RF-LOJ-07: quando o jogador já tem o item que este substitui, o service
+  // devolve o preço com a entrada abatida. Mostrar os dois números deixa a
+  // troca explícita — o desconto não aparece do nada no botão de comprar.
+  const temDesconto = Boolean(item.troca) && Number(item.precoDeTabela) > Number(item.precoComDesconto);
+%>
+<article class="relative flex flex-col justify-between rounded-favo bg-white p-6 shadow-md">
+  <%# O selo atravessa a borda superior do card: metade fora, metade dentro. -%>
+  <% if (temDesconto) { %>
+    <span class="dica-info dica-info--desconto !absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2" tabindex="0" aria-describedby="dica-desconto-<%= item.id %>">
+      <%- svgIcone('brilho', 'h-4 w-4') %>
+      <span>Desconto</span>
+      <span id="dica-desconto-<%= item.id %>" role="tooltip" class="dica-info-balao"><%= item.troca.consomeItem === false ? 'Desconto por' : 'Upgrade de' %>: <%= item.troca.itemTrocado %></span>
+    </span>
+  <% } %>
   <div>
     <%# A arte é opcional: o catálogo do seed não tem, e a cadastrada pelo painel
         chega sempre em WebP com dimensões escritas, para não haver salto. -%>
@@ -17,9 +31,17 @@
   </div>
 
   <div class="mt-6 flex items-end justify-between gap-4">
-    <p class="inline-flex items-center gap-1.5 text-lg font-semibold tabular-nums text-tinta">
-      <%- svgIcone('mel', 'h-5 w-5') %><span><%= item.precoComDesconto %></span>
-    </p>
+    <div>
+      <% if (temDesconto) { %>
+        <p class="text-sm font-medium text-tinta-suave tabular-nums">
+          Antes: <span class="inline-flex items-center gap-1 line-through"><%- svgIcone('mel', 'h-4 w-4') %><%= item.precoDeTabela %></span>
+        </p>
+      <% } %>
+      <p class="inline-flex items-center gap-1.5 text-lg font-semibold tabular-nums text-tinta">
+        <% if (temDesconto) { %><span class="sr-only">Agora: </span><% } %>
+        <%- svgIcone('mel', 'h-5 w-5') %><span><%= item.precoComDesconto %></span>
+      </p>
+    </div>
 
     <% if (item.jaComprou) { %>
       <span class="rounded-pilula bg-tarefa-concluida px-4 py-2 text-sm font-medium text-tinta">Já é seu</span>

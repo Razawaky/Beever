@@ -22,7 +22,18 @@ function unidadesAtivasDoItem(unidades, idItem) {
  * A entrada do upgrade (RF-LOJ-07): a unidade mais valiosa do item que esta
  * melhoria substitui. Mais valiosa porque é o melhor desconto possível, e a
  * criança não tem por que escolher o pior.
+ *
+ * Em cosmético a "entrada" é só o desconto: a unidade anterior fica onde está.
  */
+function descontoDaTroca(item, unidade) {
+  return {
+    idUnidade: unidade.id,
+    itemTrocado: unidade.item_name,
+    desconto: Math.min(Number(unidade.current_value), Number(item.price)),
+    consomeItem: itemsService.trocaConsomeItemAnterior(item),
+  };
+}
+
 function ofertaDeTroca(item, unidades) {
   if (!item.upgrade_of_item_id) return null;
 
@@ -33,11 +44,7 @@ function ofertaDeTroca(item, unidades) {
     Number(unidade.current_value) > Number(maior.current_value) ? unidade : maior,
   );
 
-  return {
-    idUnidade: melhor.id,
-    itemTrocado: melhor.item_name,
-    desconto: Math.min(Number(melhor.current_value), Number(item.price)),
-  };
+  return descontoDaTroca(item, melhor);
 }
 
 /**
@@ -130,13 +137,7 @@ export async function previaDaCompra(idUsuario, idItem, { idUnidadeTrocada = nul
 
   let troca = oferta;
   if (idUnidadeTrocada) {
-    troca = escolhida
-      ? {
-          idUnidade: escolhida.id,
-          itemTrocado: escolhida.item_name,
-          desconto: Math.min(Number(escolhida.current_value), Number(item.price)),
-        }
-      : null;
+    troca = escolhida ? descontoDaTroca(item, escolhida) : null;
   }
 
   const desconto = troca?.desconto ?? 0;
@@ -144,10 +145,11 @@ export async function previaDaCompra(idUsuario, idItem, { idUnidadeTrocada = nul
   const entraNoPatrimonio = Boolean(item.counts_in_patrimony);
   const bloqueios = pendencias.filter((pendencia) => !pendencia.naoVerificavelAinda);
 
-  // O bem novo entra pelo preço de tabela e o entregue sai pelo desconto: é
-  // assim que a tela consegue dizer "seu patrimônio vai para X" (RF-LOJ-05).
+  // O bem novo entra pelo preço de tabela e o entregue sai pelo desconto —
+  // salvo cosmético, em que nada é entregue e o anterior continua em mãos.
+  const valorQueSai = troca?.consomeItem ? desconto : 0;
   const patrimonioDepois =
-    patrimonio.total - precoPago + (entraNoPatrimonio ? Number(item.price) : 0) - desconto;
+    patrimonio.total - precoPago + (entraNoPatrimonio ? Number(item.price) : 0) - valorQueSai;
 
   return {
     item,

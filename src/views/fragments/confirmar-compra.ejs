@@ -32,7 +32,7 @@
       </div>
       <% if (previa.troca) { %>
         <div class="flex justify-between border-b border-linha pb-2">
-          <dt>Entregando <%= previa.troca.itemTrocado %></dt>
+          <dt><%= previa.troca.consomeItem === false ? 'Desconto por' : 'Entregando' %> <%= previa.troca.itemTrocado %></dt>
           <dd class="font-semibold">−<%= previa.desconto %></dd>
         </div>
       <% } %>
