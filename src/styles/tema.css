@@ -461,3 +461,53 @@
 .dica-info--desconto .dica-info-balao {
   font-size: 0.875rem;
 }
+
+/* Feedback de meta não alcançada: borda vermelha no card, com tremida, sem sair da página. */
+@keyframes meta-borda-erro {
+  0%,
+  35% {
+    outline-color: var(--color-erro);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+
+@keyframes meta-tremida {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.meta-erro-borda {
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  animation:
+    meta-borda-erro 1.2s ease-out forwards,
+    meta-tremida 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meta-erro-borda {
+    animation-name: meta-borda-erro;
+    animation-duration: 0.01s;
+  }
+}
+
+.a11y-movimento-reduzido .meta-erro-borda {
+  animation-name: meta-borda-erro;
+  animation-duration: 0.01s;
+}

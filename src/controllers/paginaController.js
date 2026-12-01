@@ -355,7 +355,7 @@ export const painelMetas = assincrono(async (req, res) => {
     secao: 'metas',
     mostrarAtalhoAdmin: Boolean(req.session.ehAdmin),
     dadosBody: { 'csrf-token': res.locals.csrfToken },
-    scripts: ['/js/painel.js'],
+    scripts: ['/js/painel.js', '/js/metas.js'],
   });
 });
 
@@ -541,6 +541,7 @@ export const metas = assincrono(async (req, res) => {
     titulo: 'Metas — Beever',
     classeBody: FUNDO_CERA,
     ...dados,
+    scripts: ['/js/metas.js'],
   });
 });
 

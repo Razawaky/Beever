@@ -140,7 +140,7 @@ if (typeof fetchOriginal === 'function') {
   window.fetch = async function comNotificacao(...argumentos) {
     const resposta = await fetchOriginal.apply(this, argumentos);
 
-    if (!resposta.ok) {
+    if (!resposta.ok && !argumentos[1]?.silenciarNotificacao) {
       try {
         const copia = resposta.clone();
         const { mensagem, critico } = await lerErroDaResposta({
